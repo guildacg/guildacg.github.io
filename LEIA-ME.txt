@@ -1,0 +1,23 @@
+GUILDA CG — PORTFÓLIO INTERATIVO | Versão 1.3
+
+COMO ABRIR
+1. Extraia todo o conteúdo do ZIP para uma pasta.
+2. Abra index.html em um navegador. O projeto VivaBem continua como a página inicial.
+3. Abra Projetos para acessar o catálogo. Cada experiência abre em uma nova aba.
+4. Use EN/PT para trocar o idioma do portfólio. Os aplicativos mantêm seus idiomas originais.
+
+PUBLICAÇÃO
+Envie todo o conteúdo da pasta (index.html e projetos/) à hospedagem, mantendo os caminhos relativos.
+WebXR requer conexão HTTPS e hardware/navegador compatíveis. Ferrugem usa bibliotecas externas e precisa de acesso à internet. Algumas funcionalidades podem variar com o navegador e a GPU. A pasta é modular: um aplicativo só é carregado quando o visitante o abre.
+
+PRIVACIDADE
+Meu Financeiro: a versão de demonstração foi iniciada sem os lançamentos pré-preenchidos presentes no arquivo recebido. Os dados inseridos são armazenados no navegador; exporte um JSON de backup para transferir os registros. O arquivo original não foi alterado.
+
+CRÉDITOS
+Os textos de cada projeto registram o contexto de desenvolvimento e os colaboradores informados por Victor. SKYBREAK foi incluído a partir do protótipo VR/mobile recebido com o nome index.html. O VivaBem mantém todos os créditos existentes.
+
+ATUALIZAÇÕES
+Substitua somente o arquivo correspondente em projetos/ para atualizar uma experiência, mantendo o mesmo nome. Não há necessidade de incorporar um projeto ao código do outro.
+
+VALIDAÇÃO
+Os caminhos relativos, estrutura do pacote e sintaxe do código da página principal foram verificados. O funcionamento completo das aplicações e a imersão VR devem ser testados no navegador e em dispositivos reais.
