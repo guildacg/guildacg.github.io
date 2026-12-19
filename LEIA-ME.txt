@@ -1,9 +1,9 @@
-GUILDA CG — PORTFÓLIO INTERATIVO | Versão 1.3
+GUILDA CG — PORTFÓLIO INTERATIVO | Versão 1.4
 
 COMO ABRIR
 1. Extraia todo o conteúdo do ZIP para uma pasta.
 2. Abra index.html em um navegador. O projeto VivaBem continua como a página inicial.
-3. Abra Projetos para acessar o catálogo. Cada experiência abre em uma nova aba.
+3. Abra Projetos para acessar o catálogo. Cada experiência abre na mesma aba; use Voltar à Guilda CG para retornar ao catálogo.
 4. Use EN/PT para trocar o idioma do portfólio. Os aplicativos mantêm seus idiomas originais.
 
 PUBLICAÇÃO
@@ -21,3 +21,6 @@ Substitua somente o arquivo correspondente em projetos/ para atualizar uma exper
 
 VALIDAÇÃO
 Os caminhos relativos, estrutura do pacote e sintaxe do código da página principal foram verificados. O funcionamento completo das aplicações e a imersão VR devem ser testados no navegador e em dispositivos reais.
+
+ATUALIZAÇÃO V1.4
+Copie o conteúdo desta pasta para o repositório guildacg.github.io, substituindo os arquivos existentes e mantendo projetos/guilda-navigation.js. Não remova a pasta oculta .git. Faça Commit to main e Push origin. Em jogos com captura do mouse, pressione Esc para soltar o cursor e acessar o botão Voltar. Em VR, encerre a sessão antes de retornar.

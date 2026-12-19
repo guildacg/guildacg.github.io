@@ -85,4 +85,6 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(Math.max(0,(now
 function resize(){let aspect=innerWidth/innerHeight,halfH=Math.max(5.4,Math.min(9,12/aspect));camera.left=-halfH*aspect;camera.right=halfH*aspect;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
 addEventListener('resize',resize);resize();root.rotation.y=Math.PI/2;updateCheckpoints();hud();requestAnimationFrame(frame);init();
 
-</script></body></html>
+</script>
+<script src="guilda-navigation.js"></script>
+</body></html>

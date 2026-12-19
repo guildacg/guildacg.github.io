@@ -48,4 +48,6 @@ function updateHero(k){if(k===heroFrame)return;heroFrame=k;let o=k*HERO.vertices
 function drawHero(){if(!heroParts.length||!mode||xrSession)return;updateHero(Math.floor(heroClock/HERO.duration*(HERO.frames-1))%(HERO.frames-1));gl.uniform1f(loc.avatar,1);gl.uniform3f(loc.heroPos,x,.1,z);gl.uniform1f(loc.heroAngle,heroFacing);gl.disable(gl.BLEND);gl.depthMask(true);for(const g of heroParts){let i=g.mi*3,has=g.mi<2;gl.uniform1f(loc.maps,has?1:0);gl.uniform4fv(loc.tint,has?[1,1,1,1]:g.mi===2?[.035,.022,.018,1]:[.85,.88,.9,1]);gl.uniform1f(loc.rough,.55);gl.uniform1f(loc.metal,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,has?heroTextures[i]:white);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,has?heroTextures[i+1]:white);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,has?heroTextures[i+2]:white);gl.bindVertexArray(g.vao);gl.drawElements(gl.TRIANGLES,g.ni,gl.UNSIGNED_INT,0)}gl.uniform1f(loc.avatar,0);gl.uniform1f(loc.maps,0);gl.activeTexture(gl.TEXTURE0)}
 function cameraMode(){mode=(mode+1)%3;$('mode').textContent=['Câmera: 1ª pessoa','Câmera: 3ª pessoa','Câmera: Top-down'][mode];$('cross').hidden=mode!==0;previousFrame='';toast(['Primeira pessoa','Terceira pessoa','Top-down'][mode])}
 
-init();</script></body></html>
+init();</script>
+<script src="guilda-navigation.js"></script>
+</body></html>
