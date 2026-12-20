@@ -1,17 +1,25 @@
-/* Guilda CG — navigation v1.4 */
+/* Guilda CG — navigation v1.5.1 */
 (() => {
   'use strict';
   const en = new URLSearchParams(location.search).get('lang') === 'en';
   const finance = /Meu_Financeiro\.html$/i.test(location.pathname);
   const link = document.createElement('a');
   link.id = 'guildacg-return-link';
-  link.href = '../index.html?lang=' + (en ? 'en' : 'pt') + '&portfolio=1';
+  link.href = new URL('../index.html?lang=' + (en ? 'en' : 'pt') + '&portfolio=1', document.currentScript.src).href;
   link.target = '_self';
   link.textContent = en ? '← Back to Guilda CG' : '← Voltar à Guilda CG';
   link.setAttribute('aria-label', en ? 'Back to Guilda CG project catalog' : 'Voltar ao catálogo de projetos da Guilda CG');
+  const help = document.createElement('a');
+  help.id = 'guildacg-performance-link';
+  help.href = new URL('../ajuda-desempenho.html?lang=' + (en?'en':'pt'), document.currentScript.src).href;
+  help.target = '_blank';
+  help.rel = 'noopener';
+  help.textContent = en ? 'Performance' : 'Desempenho';
+  help.setAttribute('aria-label', en ? 'Graphics performance help' : 'Ajuda de desempenho gráfico');
+  const group = document.createElement('div'); group.id='guildacg-nav-group'; group.append(link, help);
   const style = document.createElement('style');
   style.textContent = `
-    #guildacg-return-link {
+    #guildacg-return-link, #guildacg-performance-link {
       all: initial; box-sizing: border-box; display: inline-flex;
       align-items: center; justify-content: center; max-width: calc(100vw - 20px);
       font: 600 12px/1.25 system-ui, sans-serif; color: #fff; background: #173b2e;
@@ -19,33 +27,38 @@
       white-space: nowrap; text-decoration: none; cursor: pointer;
       pointer-events: auto; touch-action: manipulation; user-select: none;
     }
-    #guildacg-return-link.guildacg-float {
+    #guildacg-nav-group.guildacg-float {
       position: fixed; z-index: 2147483000;
       left: 50%; transform: translateX(-50%);
       top: calc(env(safe-area-inset-top, 0px) + 7px);
-      box-shadow: 0 2px 7px #0004;
+      box-shadow: none;
+      max-width: calc(100vw - 20px);
     }
-    #guildacg-return-link:hover { background: #315b42; }
-    #guildacg-return-link:focus-visible { outline: 3px solid #ffdc7b; outline-offset: 2px; }
+    #guildacg-nav-group { display:flex; gap:5px; align-items:center; justify-content:center; pointer-events:none; }
+    #guildacg-performance-link { background:#263d35; }
+    #guildacg-nav-group[hidden] { display:none!important; }
+    #guildacg-return-link:hover, #guildacg-performance-link:hover { background: #315b42; }
+    #guildacg-return-link:focus-visible, #guildacg-performance-link:focus-visible { outline: 3px solid #ffdc7b; outline-offset: 2px; }
     #guildacg-return-link[hidden] { display: none !important; }
     @media (max-width: 600px) {
-      #guildacg-return-link.guildacg-float { font-size: 11px; padding: 7px 9px; }
+      #guildacg-nav-group.guildacg-float a { font-size: 11px; padding: 7px 9px; }
     }
   `;
   document.head.appendChild(style);
   const header = finance ? document.querySelector('header') : null;
   if (header) {
-    link.style.margin = '6px';
-    header.appendChild(link);
+    group.style.margin = '6px';
+    header.appendChild(group);
   } else {
-    link.classList.add('guildacg-float');
-    document.body.appendChild(link);
+    group.classList.add('guildacg-float');
+    document.body.appendChild(group);
   }
   // Do not propagate navigation gestures to game input handlers.
   for (const event of ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click','keydown','keyup']) {
     link.addEventListener(event, e => e.stopPropagation());
+    help.addEventListener(event, e => e.stopPropagation());
   }
-  const sync = () => { link.hidden = !!document.pointerLockElement; };
+  const sync = () => { group.hidden = !!document.pointerLockElement; };
   document.addEventListener('pointerlockchange', sync);
   sync();
 })();

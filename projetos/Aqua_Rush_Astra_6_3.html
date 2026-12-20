@@ -589,8 +589,8 @@ function gpu(gl,art,assets,images){
   g.uniformMatrix4fv(solid.vp,false,vp);g.uniformMatrix4fv(solid.model,false,model);g.uniform3fv(solid.eye,eye);g.uniform3fv(solid.accent,[[.035,.59,.99],[0,0,0],[.07,.86,.71],[.085,.47,1],[.99,.17,.43],[.58,.23,1]][i]);g.uniform1i(solid.tex,0);g.bindTexture(g.TEXTURE_2D,a.t)
   g.drawElements(tri,a.n,g.UNSIGNED_SHORT,0)
  }
- function clear(fb,w,h){
-  g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,w,h);g.clearColor(.063,.105,.3,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+ function clear(fb,w,h,ar=false){
+  g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,w,h);g.clearColor(ar?0:.063,ar?0:.105,ar?0:.3,ar?0:1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
  }
  let lcd=null
  function paint(scene,vp,prop,vr=false,sign=null){
@@ -924,31 +924,31 @@ function scoreboard(g,s){
  txt(c,title,512,71,57,g.time<12?'#ffae72':lite,'center','Pop',0,ink,950)
  txt(c,line,512,153,44,gold,'center','Pop',0,ink,950)
 }
-async function enterXR(){
- if(app.session||!app.xrOK||app.waitXR)return
+async function enterXR(ar=false){
+ if(app.session||(!ar&&!app.xrOK)||app.waitXR)return
  app.waitXR=true
  let session=null,ready=false
  try{
   listen()
-  session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']})
+  session=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{optionalFeatures:['local-floor']})
   app.session=session
   session.addEventListener('end',()=>{
     app.session=null;app.time0=performance.now();app.waitXR=false;app.hold=false
     if(ready)app.to(app.game.end?'end':'menu')
-    else app.to('vr')
+    else app.to(ar?'menu':'vr')
   })
   if(gl.makeXRCompatible)await gl.makeXRCompatible()
   if(!app.renderer)setupGraphics()
   if(!app.renderer)throw Error('WebGL indisponível')
-  const layer=new XRWebGLLayer(session,gl,{alpha:false,antialias:true})
+  const layer=new XRWebGLLayer(session,gl,{alpha:ar,antialias:true})
   session.updateRenderState({baseLayer:layer,depthNear:.025,depthFar:100})
   const space=await session.requestReferenceSpace('local-floor').catch(()=>session.requestReferenceSpace('local'))
-  let origin=null,held=null,last=0,hand=null
+  let origin=null,held=null,last=0,hand=null;const arScale=ar?.36:1
   let sign={img:cv(1024,224),dirty:true,plane:panel4(0,4.91,-5.435,4.09,.90)}
   const g=app.game
   function aim(pose,tracked){
     let m=mul(tr(-origin[0],-origin[1],-origin[2]),pose.transform.matrix)
-    const o=[m[12],m[13],m[14]],d=unit([-m[8],-m[9],-m[10]]),s=g.g.scale*.59
+    m[12]/=arScale;m[13]/=arScale;m[14]/=arScale;const o=[m[12],m[13],m[14]],d=unit([-m[8],-m[9],-m[10]]),s=g.g.scale*.59
     const model=tracked?mat(m,tr(0,-g.g.nozzle*s,-s*.27),rotY(PI/2),size(s)):null
     let v=tracked?add(o,d,s*.77):add(add(o,d,.22),[0,-.14,0])
     return {o,d,v,model}
@@ -969,7 +969,7 @@ async function enterXR(){
    session.requestAnimationFrame(frame)
    let pose=f.getViewerPose(space)
    if(!pose||session.visibilityState==='hidden'||!app.renderer){last=0;return}
-   if(!origin){let p=pose.transform.position;origin=[p.x,p.y-1.65,p.z]}
+   if(!origin){let p=pose.transform.position;origin=[p.x,p.y-1.65*arScale,p.z]}
    const inputs=[...session.inputSources]
    if(held&&!inputs.includes(held)){held=null;app.hold=false}
    if(!inputs.includes(hand))hand=inputs.find(s=>s.handedness==='right')||inputs[0]
@@ -977,7 +977,7 @@ async function enterXR(){
    let ray=aim(p||pose,!!p&&src.targetRayMode==='tracked-pointer')
    const dt=last?clamp(.001*(t-last),0,.35):0;last=t
    if(!g.end&&session.visibilityState!=='visible-blurred')simulate(dt,ray,!!held&&!!p)
-   const eye=aim(pose,false).o,sc=arena(g,g.t,eye,true)
+   const eye=aim(pose,false).o,sc=arena(g,g.t,eye,true);if(ar){sc.sky=[];sc.items=sc.items.filter(([key,pts])=>!(key==='white'&&Math.abs(pts[0][0]-pts[1][0])>10)&&!(key==='planks'&&pts[0][2]>-3.5));}
    if(!g.end){
     let hit=g.pick(ray.o,ray.d,g.g.radius),pos=add(hit.p,ray.d,-.024)
     sc.items.push(['flash',panel4(...pos,.143,.143),hit.t?[.39,1,.69,1]:[1,.91,.37,1]])
@@ -985,10 +985,10 @@ async function enterXR(){
    }else{sign.plane=panel4(0,2.55,-4.54,4.64,1.016)}
    if(!g.end)sign.plane=panel4(0,4.91,-5.435,4.09,.9)
    scoreboard(g,sign)
-   app.renderer.clear(layer.framebuffer,layer.framebufferWidth,layer.framebufferHeight)
+   app.renderer.clear(layer.framebuffer,layer.framebufferWidth,layer.framebufferHeight,ar)
    for(let view of pose.views){
     const b=layer.getViewport(view);gl.viewport(b.x,b.y,b.width,b.height)
-    let vp=mat(view.projectionMatrix,view.transform.inverse.matrix,tr(...origin))
+    let vp=mat(view.projectionMatrix,view.transform.inverse.matrix,tr(...origin),size(arScale))
     const prop=ray.model?{i:g.selected,m:ray.model,vp,eye}:null
     app.renderer.paint(sc,vp,prop,true,sign)
    }
@@ -997,8 +997,8 @@ async function enterXR(){
   ready=true;app.begin(false);session.requestAnimationFrame(frame)
  }catch(e){
   if(session)try{await session.end()}catch{}
-  console.warn('WebXR',e);app.waitXR=false;app.session=null;app.xrOK=false;app.xrStatus='Não foi possível iniciar. Verifique o acesso ao headset.'
-  app.to('vr')
+  console.warn('WebXR',e);app.waitXR=false;app.session=null;if(!ar)app.xrOK=false;app.xrStatus='Não foi possível iniciar. Verifique o dispositivo.'
+  if(ar){const btn=document.getElementById('aqua-ar');if(btn)btn.textContent='Não foi possível iniciar AR';}app.to(ar?'menu':'vr')
  }
 }
 
@@ -1251,7 +1251,7 @@ let gl=null,images=null
 function setupGraphics(){
  app.renderer=null
  try{
-  gl=world.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'})
+  gl=world.getContext('webgl',{antialias:true,alpha:true,powerPreference:'high-performance'})
   if(gl&&!gl.isContextLost())app.renderer=gpu(gl,app.art,DATA.assets,images)
  }catch(e){console.warn('Usando a projeção por software',e)}
  world.style.visibility=app.renderer?'visible':'hidden'
@@ -1271,6 +1271,13 @@ async function boot(){
 }
 boot().catch(e=>{console.error(e);$('loading').textContent='Falha ao abrir o parque. Use um navegador atualizado e baixe o HTML completo.'})
 
+
+// Separate immersive AR launch, exposed only as a real supported session.
+const arLaunch=document.createElement('button'); arLaunch.id='aqua-ar';arLaunch.textContent='AR · Alvos no ambiente';arLaunch.style.cssText='position:fixed;z-index:2147482992;right:12px;top:calc(env(safe-area-inset-top,0px) + 45px);padding:10px 14px;border:1px solid #a7f4ff;border-radius:99px;background:#152d55ed;color:#fff;font:700 12px system-ui;cursor:pointer';
+document.body.append(arLaunch);
+arLaunch.onpointerdown=e=>e.stopPropagation();arLaunch.onclick=async e=>{e.stopPropagation();if(!navigator.xr||!window.isSecureContext){arLaunch.textContent='AR requer HTTPS e aparelho compatível';return}let ok=false;try{ok=await navigator.xr.isSessionSupported('immersive-ar')}catch{}if(!ok){arLaunch.textContent='AR indisponível neste dispositivo';return}await enterXR(true)};
+if(new URLSearchParams(location.search).get('mode')==='ar'){arLaunch.style.outline='3px solid #f7d85b';arLaunch.textContent='Toque para iniciar AR';}
+document.addEventListener('pointerlockchange',()=>{arLaunch.hidden=!!document.pointerLockElement});
 })()
 </script>
 <!-- Poppins Bold
@@ -1371,4 +1378,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 
 <script src="guilda-navigation.js"></script>
+<script src="ambient.js" data-track="aqua-park.mp3" data-volume="0.17"></script>
 </body></html>
