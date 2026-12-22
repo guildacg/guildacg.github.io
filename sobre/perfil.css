@@ -48,3 +48,8 @@ article a{margin-top:auto;padding-top:8px}
 .courses time{font:13px/1.5 "IBM Plex Mono",monospace;color:#bcc6d3;white-space:nowrap}
 @media(max-width:960px){.courses{grid-template-columns:1fr;gap:14px}.story p{max-width:68ch}}
 @media(max-width:580px){.courses li{flex-direction:column;gap:2px}.courses li+li{margin-top:16px}.actions{gap:10px 20px}.identity img{width:76px;height:76px}.opening{gap:24px}}
+
+.perspective{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%}
+.perspective p{max-width:74ch}
+.perspective strong{color:var(--ink);font-weight:600;text-wrap:balance}
+@media(max-width:960px){.perspective{display:block}}
