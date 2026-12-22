@@ -4,3 +4,18 @@
 #mundos{padding-inline:var(--pad);background:#10295c;color:#fff3dc;scroll-margin-top:60px}#mundos small{color:#36d3ff}.atlas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}.atlas article{border-radius:24px;overflow:hidden;background:#193d79;border:1px solid #4567a0}.vista{aspect-ratio:1.5;background:url(estudos/aqua-rush/mundos.png);background-size:201% 201%}.atlas .note{padding:clamp(18px,2vw,30px)}.atlas strong,.atlas a{font:800 12px/1.6 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd444}.atlas a{color:#7df5ff;text-decoration:underline}.atlas h3{font-size:clamp(27px,2.6vw,42px);margin:12px 0}.atlas p,.artnote{line-height:1.55;color:#e4f1ff}.artnote{font-size:14px;margin-top:22px}
 @media(max-width:880px){.processgrid{grid-template-columns:1fr 1fr}.atlas{gap:14px}}
 @media(max-width:650px){.atlas,.paircases,.extra dl div{grid-template-columns:1fr}.extra dl div{gap:6px}.extra .spread,.record{align-items:flex-start;flex-direction:column;gap:16px}.record img{width:100%}.processgrid b{font-size:16px}.processgrid small{font-size:11px;letter-spacing:0}.processgrid a>div{aspect-ratio:1.25}.hubbar{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.hubbar a:nth-child(2){grid-row:1;grid-column:1/-1;text-align:center}.hubbar a:last-child{text-align:right}}
+
+#sobre .about-grid{grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1.05fr));gap:clamp(32px,3vw,48px)}
+#sobre .portrait{width:clamp(110px,9vw,128px);aspect-ratio:1;object-fit:cover;object-position:35% 30%;border-radius:50%;border:2px solid var(--line);margin-top:20px}
+#sobre .about-grid h3{text-wrap:balance}
+#sobre .about-grid p:last-child{margin-bottom:0}
+#sobre .about-grid strong{color:var(--accent);font-weight:600}
+#sobre #trajetoria{margin-top:32px;padding-top:0;border-top:0}
+@media(max-width:960px){
+  #sobre .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sobre .about-grid>div:last-child{grid-column:1/-1}
+  #sobre .about-grid>div:last-child p{max-width:74ch}
+}
+@media(max-width:740px){
+  #sobre .about-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+}
