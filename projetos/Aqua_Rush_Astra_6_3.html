@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-3%2050%2050%22%20fill%3D%22%23ffda87%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-3%22%20width%3D%2250%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23112e28%22%2F%3E%3Cpath%20d%3D%22M1%2011%2020%200l19%2011-7%204-12-7-12%207v14l12%207%2012-7v-5l-9%205v-8l16-9v21L20%2044%201%2033Z%22%2F%3E%3Cpath%20d%3D%22M10%2017l10-6%208%205-8%204v13l-10-6Z%22%2F%3E%3C%2Fsvg%3E">
+<script src="guilda-core.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#081b42">
 <title>Aqua Rush • Astra 6.3</title>
@@ -25,6 +27,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <div id="say" role="status" aria-live="polite"></div>
 <div id="loading">Abrindo o parque…</div>
 <noscript>Ative o JavaScript para jogar.</noscript>
+<script src="../aqua-ui.js"></script>
+<script src="../aqua-xr.js"></script>
 <script>
 (()=>{
 'use strict'
@@ -59,7 +63,7 @@ const gear=[
  {name:'Aurora',mode:'Mira de precisão',tip:'Use o zoom de 2,5× para alvos distantes. O acerto vale o dobro de pontos.',cap:10,grant:7,delay:.7,kind:'scope',radius:.05,zoom:2.5,scale:.94,nozzle:.135,tint:'#cabdff',bonus:2}
 ]
 const formats={fixed:['Fixo',10,'#39b5fc'],pop:['Retrátil',20,'#ff585c'],move:['Móvel',30,'#ffbb37'],armor:['Blindado',45,'#a782fa'],water:['Recarga',20,'#29eaba'],time:['Tempo',20,'#fa74c6']}
-const scoreText=n=>n.toLocaleString('pt-BR'), two=n=>String(n).padStart(2,'0')
+const scoreText=n=>n.toLocaleString(sayAqua('pt-BR','en-US')), two=n=>String(n).padStart(2,'0')
 
 class Round{
  constructor(notify=()=>{},random=Math.random){this.notify=notify;this.roll=random;this.start(false)}
@@ -217,6 +221,7 @@ function grad(c,x,y,u,v,...cols){let g=c.createLinearGradient(x,y,u,v);cols.forE
 const vert=(c,y,b,...cols)=>grad(c,0,y,0,b,...cols)
 function glow(c,x,y,r,a,b='#00000000'){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,a);g.addColorStop(1,b);disk(c,x,y,r,g)}
 function txt(c,text,x,y,n,color='#fff',align='center',font='Pop',stroke=0,edge=ink,width=2000){
+ text=aquaText(text)
  c.save();c.textBaseline='middle';c.textAlign=align;c.font='700 '+n+'px '+font+', sans-serif';c.lineJoin='round'
  if(stroke){c.lineWidth=stroke;c.strokeStyle=edge;c.strokeText(text,x,y,width)}
  c.fillStyle=color;c.fillText(text,x,y,width);c.restore()
@@ -612,14 +617,16 @@ function floor4(x,y,z,w,d){return [[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/
 function billboard(m,w,h){return panel4(0,0,0,w,h).map(p=>transf(m,p).slice(0,3))}
 const times=(n,f)=>Array.from({length:n},(_,j)=>f(j))
 const shade=(v,a=1)=>[v,v,v,a]
-function arena(game,clock,eye,vr=false){
+function arena(game,clock,eye,vr=false,ar=false){
  const items=[],sky=[],Q=(...a)=>items.push(a),P=(k,x,y,z,w,h,r=0,tone)=>Q(k,panel4(x,y,z,w,h,r),tone)
  // The back and sides of the park wrap around the player in immersive mode.
  let horizon=panel4(0,5.9,-23,46,28)
- for(let i=0;i<4;i++){let a=i*PI/2;sky.push(['horizon',horizon.map(([x,y,z])=>[cos(a)*x+sin(a)*z,y-.45,-sin(a)*x+cos(a)*z])])}
- if(vr){Q('white',floor4(0,-.09,0,77,77),[.03,.19,.39]);Q('white',floor4(0,17,0,77,77),[.05,.075,.26])}
- Q('planks',floor4(0,0,1,12,7.3),[.42,.45,.67]);Q('white',floor4(0,.03,-5.35,13,5),[.028,.29,.48])
- P('wall',0,2.65,-8.73,11.95,5.58)
+ if(!ar)for(let i=0;i<4;i++){let a=i*PI/2;sky.push(['horizon',horizon.map(([x,y,z])=>[cos(a)*x+sin(a)*z,y-.45,-sin(a)*x+cos(a)*z])])}
+ if(vr&&!ar){Q('white',floor4(0,-.09,0,77,77),[.03,.19,.39]);Q('white',floor4(0,17,0,77,77),[.05,.075,.26])}
+ if(!ar)Q('planks',floor4(0,0,1,12,7.3),[.42,.45,.67])
+ // Continuous platform from the back wall to the near rail.
+ Q('white',vr?floor4(0,.03,-5.5,12.04,6.6):floor4(0,.03,-5.35,13,5),[.028,.29,.48])
+ P('wall',0,2.65,-8.73,vr?12:11.95,5.58)
  for(let side of [-1,1]){
   let x=side*5.98
   Q('wall',[[x,5.39,-8.73],[x,5.39,-5.91],[x,.03,-5.91],[x,.03,-8.73]],[.68,.73,.9])
@@ -649,7 +656,7 @@ function arena(game,clock,eye,vr=false){
   P('signal',side*5.48,2.46,-5.71,.79,.79,clock*.13)
   for(let j=0;j<3;j++)P('star',side*5.48,3.16+.4*j,-5.68,.24,.24,0,shade(.87+.2*sin(clock*3+j)))
  }
- Q('planks',floor4(0,4.97,-7.38,11.42,2.92),[.47,.34,.48])
+ Q('planks',floor4(0,4.97,-7.38,ar?12:11.42,2.92),[.47,.34,.48])
  P('canopy',0,4.82,-5.68,11.87,1.11);P('bulbs',0,5.37,-5.62,11.96,.26)
  P('crest',0,4.91,-5.49,3.38,.845)
  for(let s of [-1,1])P('duck',s*4.56,.665,-5.55,.82,.82,.03*sin(clock*2.9+s))
@@ -731,7 +738,7 @@ function button(app,id,title,x,y,w,h,glyph,fn,theme='night',opt={}){
  if(glyph)icon(c,glyph,title?x-m/2-h*.17:x,yy,(title?.20:.27)*h,color)
  if(title)txt(c,title,x+(glyph?h*.205:0),yy+h*.025,n,color,'center','Pop',light?n*.044:0,color,w-(glyph?h*.86:h*.38))
 }
-function measure(c,t,n){c.font='700 '+n+'px Pop, sans-serif';return c.measureText(t).width}
+function measure(c,t,n){c.font='700 '+n+'px Pop, sans-serif';return c.measureText(aquaText(t)).width}
 function hitArea(app,id,title,x,y,w,h,fn){app.areas.push({x,y,w,h,id,title,fn})}
 function titleButtons(app){
  const {ctx:c,w,h}=app,narrow=w/h<.98,k=min(w/690,h/807),ui=min(1.16,max(.73,h/836),w/470)
@@ -744,7 +751,6 @@ function titleButtons(app){
  const right=w-r-ch*.5,sp=ch*1.215
  button(app,'sound','',right-sp,a,ch,ch,app.muted?'mute':'sound',()=>app.silence(),'night',{desc:app.muted?'Ativar som':'Silenciar'})
  button(app,'full','',right,a,ch,ch,'full',()=>app.full(),'night',{desc:'Tela cheia'})
- button(app,'vr','VR',right-sp*2.36,a,ch*1.78,ch,'vr',()=>app.vrMenu(),'night',{desc:'Realidade virtual'})
  button(app,'start','JOGAR',w/2,cy,tw,bh,'play',()=>app.begin(false),'sun',{font:bh*.49,desc:'Jogar partida'})
  let y=cy+bh/2+sh/2+min(22,max(h*.023,12))
  button(app,'train','Treino livre',w/2-(bw+gap)/4,y,(bw-gap)/2,sh,'target',()=>app.begin(true),'night',{font:sh*.335})
@@ -766,8 +772,13 @@ function displayMenu(app){
  if(vr){
   icon(c,'vr',cx,y(48),28*s,sea)
   txt(c,'Realidade virtual',cx,y(108),36*s,lite)
-  let lines=app.xrOK?['Partida em pé ou sentado.','Aponte o controle e use o gatilho.','Aperte o grip para trocar de lançador.','Saia pelo menu do headset.']:['O modo imersivo requer WebXR.','Abra por HTTPS em um navegador','compatível com o headset.']
-  lines.forEach((t,i)=>txt(c,t,cx,y(173+i*31),17*s,'#c2e6ff'))
+  if(app.xrOK){
+   aquaBindings(c,cx,y(189),s,true)
+   txt(c,app.xrStatus||sayAqua('Saída alternativa • menu do headset','Alternate exit • headset menu'),cx,y(247),15*s,sea,'center','Pop',0,ink,420*s)
+  }else{
+   const lines=['O modo imersivo requer WebXR.','Abra por HTTPS em um navegador','compatível com o headset.']
+   lines.forEach((t,i)=>txt(c,t,cx,y(165+i*31),17*s,'#c2e6ff'))
+  }
   if(app.xrOK)button(app,'goVR','Entrar em VR',cx,y(307),346*s,61*s,'vr',()=>app.startVR(),'sun',{font:24*s})
   else txt(c,app.xrStatus||'VR indisponível neste navegador',cx,y(299),16*s,gold,'center','Pop',0,ink,408*s)
   button(app,'back','Voltar',cx,y(381),248*s,51*s,'back',()=>app.menu())
@@ -854,7 +865,7 @@ function hud(app,cam){
  if(g.combo>1){
   let aw=min((phone?115:169)*s,w-rt-margin),xx=w-margin-aw,yy=top+hh+10*s
   box(c,xx,yy,aw,32*s,10*s,front)
-  txt(c,g.combo+' acertos   ×'+g.multiplier.toLocaleString('pt-BR'),xx+aw/2,yy+16*s,(phone?12:14)*s,gold)
+  txt(c,g.combo+' acertos   ×'+g.multiplier.toLocaleString(sayAqua('pt-BR','en-US')),xx+aw/2,yy+16*s,(phone?12:14)*s,gold)
   box(c,xx+5*s,yy+29*s,(aw-10*s)*clamp(1-(g.t-g.last)/3.2,0,1),3*s,1*s,gold)
  }
  if(app.notice&&g.t<app.notice.end){
@@ -907,103 +918,8 @@ function hud(app,cam){
  }
 }
 
-// WebXR uses the same 3D scene, with a world-space scoreboard and no artificial camera motion.
-async function detectXR(){
- let a=app;a.xrOK=false
- if(!a.renderer){a.xrStatus='É preciso ativar o WebGL para usar VR';return}
- if(!window.isSecureContext||!navigator.xr||!window.XRWebGLLayer)return
- try{a.xrOK=await navigator.xr.isSessionSupported('immersive-vr')}catch{}
-}
-function scoreboard(g,s){
- let title=g.end?(g.end==='empty'?'SEM ÁGUA':'TEMPO ESGOTADO')+'     •     '+scoreText(g.score)+' PTS':'NV. '+g.level+'    '+scoreText(g.score)+' / '+scoreText(g.goal)+' PTS     •     '+Math.ceil(g.time)+' s'
- let line=g.end?'Gatilho para jogar de novo':g.ammo[g.selected]===0?'Sem água! Aperte o grip para trocar.':app.notice?.end>g.t?app.notice.text:g.g.name+'     •     '+g.ammo[g.selected]+' cargas     •     Grip troca'
- if(s.last===title+line)return
- s.last=title+line;s.dirty=true
- const c=s.img.getContext('2d')
- c.clearRect(0,0,1024,224);box(c,9,8,1006,207,44,ink,sea,8)
- txt(c,title,512,71,57,g.time<12?'#ffae72':lite,'center','Pop',0,ink,950)
- txt(c,line,512,153,44,gold,'center','Pop',0,ink,950)
-}
-async function enterXR(ar=false){
- if(app.session||(!ar&&!app.xrOK)||app.waitXR)return
- app.waitXR=true
- let session=null,ready=false
- try{
-  listen()
-  session=await navigator.xr.requestSession(ar?'immersive-ar':'immersive-vr',{optionalFeatures:['local-floor']})
-  app.session=session
-  session.addEventListener('end',()=>{
-    app.session=null;app.time0=performance.now();app.waitXR=false;app.hold=false
-    if(ready)app.to(app.game.end?'end':'menu')
-    else app.to(ar?'menu':'vr')
-  })
-  if(gl.makeXRCompatible)await gl.makeXRCompatible()
-  if(!app.renderer)setupGraphics()
-  if(!app.renderer)throw Error('WebGL indisponível')
-  const layer=new XRWebGLLayer(session,gl,{alpha:ar,antialias:true})
-  session.updateRenderState({baseLayer:layer,depthNear:.025,depthFar:100})
-  const space=await session.requestReferenceSpace('local-floor').catch(()=>session.requestReferenceSpace('local'))
-  let origin=null,held=null,last=0,hand=null;const arScale=ar?.36:1
-  let sign={img:cv(1024,224),dirty:true,plane:panel4(0,4.91,-5.435,4.09,.90)}
-  const g=app.game
-  function aim(pose,tracked){
-    let m=mul(tr(-origin[0],-origin[1],-origin[2]),pose.transform.matrix)
-    m[12]/=arScale;m[13]/=arScale;m[14]/=arScale;const o=[m[12],m[13],m[14]],d=unit([-m[8],-m[9],-m[10]]),s=g.g.scale*.59
-    const model=tracked?mat(m,tr(0,-g.g.nozzle*s,-s*.27),rotY(PI/2),size(s)):null
-    let v=tracked?add(o,d,s*.77):add(add(o,d,.22),[0,-.14,0])
-    return {o,d,v,model}
-  }
-  space.addEventListener('reset',()=>{origin=null;held=null;app.hold=false;last=0})
-  session.addEventListener('visibilitychange',()=>{last=0;app.hold=false;held=null})
-  session.addEventListener('selectstart',e=>{
-    if(!origin||session.visibilityState==='hidden')return
-    if(g.end){app.begin(false);last=0;return}
-    let p=e.frame.getPose(e.inputSource.targetRaySpace,space)
-    if(!p)return
-    hand=held=e.inputSource;app.hold=true;g.pull(aim(p,hand.targetRayMode==='tracked-pointer'))
-  })
-  session.addEventListener('selectend',e=>{if(held===e.inputSource){held=null;app.hold=false}})
-  session.addEventListener('squeezestart',e=>{if(!g.end){hand=e.inputSource;app.switch()}})
-  function frame(t,f){
-   if(app.session!==session)return
-   session.requestAnimationFrame(frame)
-   let pose=f.getViewerPose(space)
-   if(!pose||session.visibilityState==='hidden'||!app.renderer){last=0;return}
-   if(!origin){let p=pose.transform.position;origin=[p.x,p.y-1.65*arScale,p.z]}
-   const inputs=[...session.inputSources]
-   if(held&&!inputs.includes(held)){held=null;app.hold=false}
-   if(!inputs.includes(hand))hand=inputs.find(s=>s.handedness==='right')||inputs[0]
-   let src=held||hand,p=src&&f.getPose(src.targetRaySpace,space)
-   let ray=aim(p||pose,!!p&&src.targetRayMode==='tracked-pointer')
-   const dt=last?clamp(.001*(t-last),0,.35):0;last=t
-   if(!g.end&&session.visibilityState!=='visible-blurred')simulate(dt,ray,!!held&&!!p)
-   const eye=aim(pose,false).o,sc=arena(g,g.t,eye,true);if(ar){sc.sky=[];sc.items=sc.items.filter(([key,pts])=>!(key==='white'&&Math.abs(pts[0][0]-pts[1][0])>10)&&!(key==='planks'&&pts[0][2]>-3.5));}
-   if(!g.end){
-    let hit=g.pick(ray.o,ray.d,g.g.radius),pos=add(hit.p,ray.d,-.024)
-    sc.items.push(['flash',panel4(...pos,.143,.143),hit.t?[.39,1,.69,1]:[1,.91,.37,1]])
-    sc.items.push(['pearl',panel4(...pos,.05,.05)])
-   }else{sign.plane=panel4(0,2.55,-4.54,4.64,1.016)}
-   if(!g.end)sign.plane=panel4(0,4.91,-5.435,4.09,.9)
-   scoreboard(g,sign)
-   app.renderer.clear(layer.framebuffer,layer.framebufferWidth,layer.framebufferHeight,ar)
-   for(let view of pose.views){
-    const b=layer.getViewport(view);gl.viewport(b.x,b.y,b.width,b.height)
-    let vp=mat(view.projectionMatrix,view.transform.inverse.matrix,tr(...origin),size(arScale))
-    const prop=ray.model?{i:g.selected,m:ray.model,vp,eye}:null
-    app.renderer.paint(sc,vp,prop,true,sign)
-   }
-  }
-  if(app.session!==session)return
-  ready=true;app.begin(false);session.requestAnimationFrame(frame)
- }catch(e){
-  if(session)try{await session.end()}catch{}
-  console.warn('WebXR',e);app.waitXR=false;app.session=null;if(!ar)app.xrOK=false;app.xrStatus='Não foi possível iniciar. Verifique o dispositivo.'
-  if(ar){const btn=document.getElementById('aqua-ar');if(btn)btn.textContent='Não foi possível iniciar AR';}app.to(ar?'menu':'vr')
- }
-}
-
-// The desktop and XR loops use one simulation, event stream and asset set.
 const $=k=>document.getElementById(k)
+if(aquaEN){$('keys').ariaLabel='Controls';$('ui').ariaLabel='Aqua Rush, water shooting gallery';$('loading').textContent='Opening the park…'}
 const ui=$('ui'),world=$('world'),panel=$('keys'),alertBox=$('say')
 const key='aqua-rush-astra-6.3', flags=new Set(), buttons=new Map()
 const read=(name,fallback)=>{try{return localStorage.getItem(key+name)??fallback}catch{return fallback}}
@@ -1021,7 +937,8 @@ function listen(){
  }catch{}
 }
 function tone(hz,end,len,vol,delay=0,type='sine'){
- if(!sound||app.muted)return
+ if(!sound||app.muted||!app.volume)return
+ vol*=app.volume
  const t=sound.currentTime+delay,source=type==='foam'?sound.createBufferSource():sound.createOscillator(),g=sound.createGain()
  let out=source
  if(type==='foam'){source.buffer=noise;out=sound.createBiquadFilter();out.type='bandpass';out.Q.value=.85;source.connect(out)}
@@ -1050,15 +967,15 @@ function feedback(type,s,n){
   if(a.newRecord){a.record=g.score;writePref('.best',g.score)}
   a.to('end')
   ;(a.newRecord?[440,554,660,880]:[496,392,330,262]).forEach((f,j)=>tone(f,f*.97,.29,.065,.136*j))
-  alertBox.textContent=(s==='empty'?'Acabou a água':'O tempo acabou')+'. '+g.score+' pontos.'
+  alertBox.textContent=(s==='empty'?sayAqua('Acabou a água','Out of water'):sayAqua('O tempo acabou','Time is up'))+'. '+g.score+sayAqua(' pontos.',' points.')
  }
 }
 const fresh=()=>({yaw:0,pitch:.122,x:0,z:0,zoom:1})
 const app={
- ctx:ui.getContext('2d'),w:0,h:0,areas:[],game:new Round(feedback),time:0,time0:0,state:'menu',aimX:0,aimY:0,targetZoom:1,view:fresh(),hold:false,
+ volume:1,ctx:ui.getContext('2d'),w:0,h:0,areas:[],game:new Round(feedback),time:0,time0:0,state:'menu',aimX:0,aimY:0,targetZoom:1,view:fresh(),hold:false,
  sprites,art:null,title:null,renderer:null,record:Number(read('.best',0))||0,muted:read('.mute','0')==='1',newRecord:false,touch:matchMedia('(pointer:coarse)').matches,hover:'',pressed:'',drag:null,
- xrOK:false,xrStatus:'',session:null,vrMenu(){this.to('vr')},startVR:enterXR,
- what(text,duration){this.notice={text,end:this.game.t+duration};alertBox.textContent=text},
+ xrOK:false,xrStatus:'',session:null,vrMenu(){this.to('vr')},startVR:()=>enterXR(false),
+ what(text,duration){this.notice={text,end:this.game.t+duration};alertBox.textContent=aquaText(text)},
  silence(){this.muted=!this.muted;writePref('.mute',+this.muted);listen();tone(680,780,.12,.05)},
  async full(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
@@ -1073,7 +990,7 @@ const app={
  toggleAim(){if(this.game.g.zoom>1)this.targetZoom=this.targetZoom===1?this.game.g.zoom:1;else this.what('Mira disponível em Style Plus, Torrent e Aurora',1.4)},
  shot(){if(this.state!=='play'||this.session)return;this.hold=true;this.game.pull(currentRay())},
  to(next){
-  this.state=next;this.hover=this.pressed='';this.drag=null;this.hold=false;flags.clear()
+  document.body.dataset.aqua=next;this.state=next;this.hover=this.pressed='';this.drag=null;this.hold=false;flags.clear()
   if(next!=='play'){
     if(document.pointerLockElement===ui)document.exitPointerLock()
     this.targetZoom=1;this.view.zoom=1
@@ -1113,7 +1030,7 @@ function bindButtons(){
   }
   const box=[a.x,a.y,a.w,a.h].map(x=>x.toFixed(2)+'px').join(' ')
   if(b.xy!==box){b.xy=box;[b.style.left,b.style.top,b.style.width,b.style.height]=box.split(' ')}
-  if(!b.data||b.data.title!==a.title)b.setAttribute('aria-label',a.title)
+  if(!b.data||b.data.title!==a.title)b.setAttribute('aria-label',aquaText(a.title))
   b.data=a;b.state=app.state
  }
  for(let [id,b] of buttons)if(!live.has(id)){b.remove();buttons.delete(id)}
@@ -1156,7 +1073,7 @@ function release(e){
 for(let t of ['pointerup','pointercancel'])window.addEventListener(t,release)
 let scrollAt=0
 window.addEventListener('wheel',e=>{if(app.state==='play'&&!app.session){e.preventDefault();if(performance.now()>=scrollAt){app.switch(undefined,e.deltaY>0?1:-1);scrollAt=performance.now()+142}}},{passive:false})
-window.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{if(document.getElementById('aqua-options')?.open||!window.Guilda.accepts(e))return;
  if(app.session||e.ctrlKey||e.altKey||e.metaKey)return
  let k=e.code,st=app.state
  if(k==='Escape'||k==='KeyP'){
@@ -1179,6 +1096,7 @@ window.addEventListener('keydown',e=>{
  if(/^Digit[1-6]$/.test(k))app.switch(+k.slice(-1)-1)
 })
 window.addEventListener('keyup',e=>{flags.delete(e.code);if(e.code==='Space')app.hold=false})
+window.addEventListener('guilda-reset',()=>{flags.clear();app.hold=false})
 window.addEventListener('blur',()=>app.pause())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)app.pause()})
 function move(dt){
@@ -1248,6 +1166,7 @@ const pic=(s,mime)=>new Promise((resolve,reject)=>{
  let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Não foi possível ler a textura '+mime));im.src='data:image/'+mime+';base64,'+s
 })
 let gl=null,images=null
+const {detectXR,enterXR}=aquaXR({app,listen,cv,box,ink,sea,txt,lite,gold,scoreText,panel4,simulate,arena,mat,rotY,tr,unit,add,size,clamp,PI,sin,cos,setupGraphics,getGL:()=>gl})
 function setupGraphics(){
  app.renderer=null
  try{
@@ -1272,12 +1191,7 @@ async function boot(){
 boot().catch(e=>{console.error(e);$('loading').textContent='Falha ao abrir o parque. Use um navegador atualizado e baixe o HTML completo.'})
 
 
-// Separate immersive AR launch, exposed only as a real supported session.
-const arLaunch=document.createElement('button'); arLaunch.id='aqua-ar';arLaunch.textContent='AR · Alvos no ambiente';arLaunch.style.cssText='position:fixed;z-index:2147482992;right:12px;top:calc(env(safe-area-inset-top,0px) + 45px);padding:10px 14px;border:1px solid #a7f4ff;border-radius:99px;background:#152d55ed;color:#fff;font:700 12px system-ui;cursor:pointer';
-document.body.append(arLaunch);
-arLaunch.onpointerdown=e=>e.stopPropagation();arLaunch.onclick=async e=>{e.stopPropagation();if(!navigator.xr||!window.isSecureContext){arLaunch.textContent='AR requer HTTPS e aparelho compatível';return}let ok=false;try{ok=await navigator.xr.isSessionSupported('immersive-ar')}catch{}if(!ok){arLaunch.textContent='AR indisponível neste dispositivo';return}await enterXR(true)};
-if(new URLSearchParams(location.search).get('mode')==='ar'){arLaunch.style.outline='3px solid #f7d85b';arLaunch.textContent='Toque para iniciar AR';}
-document.addEventListener('pointerlockchange',()=>{arLaunch.hidden=!!document.pointerLockElement});
+document.addEventListener('DOMContentLoaded',()=>aquaMenu(app,false,enterXR))
 })()
 </script>
 <!-- Poppins Bold
@@ -1377,6 +1291,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
 
-<script src="guilda-navigation.js"></script>
+<script src="capture.js"></script><script src="aqua-overlay.js"></script><script src="guilda-navigation.js"></script>
 <script src="ambient.js" data-track="aqua-park.mp3" data-volume="0.17"></script>
 </body></html>

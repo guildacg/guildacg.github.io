@@ -1,4 +1,123 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ferrugem | A Fábrica do Caos</title><style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(1120px,100%);height:100svh;min-height:540px;display:grid;grid-template-columns:1.1fr .85fr;align-items:center;padding:56px 30px 24px;gap:12px}video{width:100%;height:100%;max-height:84svh;object-fit:contain}section{position:relative;max-width:480px}small{color:#f4b54a;text-transform:uppercase;letter-spacing:.17em;font-weight:bold}h1{font-size:clamp(56px,8vw,98px);line-height:.88;letter-spacing:-.08em;margin:14px 0 18px}p{color:#c1c8c8;line-height:1.5}a,button{font:700 15px system-ui;text-decoration:none;color:#181b1e;border:0;border-radius:12px;padding:15px 18px;background:#f4b54a;cursor:pointer;display:block;text-align:left;margin:8px 0;width:100%;max-width:410px}a.alt{background:#161a1b;color:white;border:1px solid #596260}button{background:transparent;color:#f4b54a;border:1px solid #f4b54a;display:inline-block;width:auto;padding:10px 16px}a span{float:right}@media(max-width:750px){main{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:40px 16px 20px;gap:0}video{height:min(54svh,440px);width:100%}section{width:100%;max-width:none}h1{font-size:50px;margin:2px 0 8px}p{margin:7px 0}section small{font-size:11px}a{max-width:none;padding:11px 14px;margin:6px 0}button{font-size:12px}}
-</style></head><body><main><video id="dance" autoplay loop muted playsinline preload="metadata" src="../assets/media/ferrugem-dance.mp4" aria-label="Ferrugem dançando"></video><section><small>Guilda CG · Fábrica do Caos</small><h1>Ferrugem</h1><p id="subtitle">Aquecimento concluído? Escolha uma fase e encare o desafio.</p><button id="sound">♪ Ativar música</button><a href="ferrugem/index.html" data-lang>Fase 01 · A Fábrica do Caos <span>→</span></a><a href="Ferrugem_Fase_02_Linha_de_Montagem.html" data-lang>Fase 02 · Linha de Montagem <span>→</span></a><a href="AR_Lab.html?model=ferrugem" data-lang class="alt">Personagem em AR · Idle <span>→</span></a></section></main>
-<script>const q=new URLSearchParams(location.search),en=q.get('lang')==='en',a=new Audio('../assets/audio/ferrugem-challenge.mp3'),b=document.querySelector('#sound');a.loop=true;a.volume=.32;let on=false;function sound(){on=!on;if(on)a.play().catch(()=>{on=false});else a.pause();b.textContent=on?'♪ '+(en?'Music on':'Música ligada'):'♪ '+(en?'Enable music':'Ativar música')}b.onclick=sound;a.play().then(()=>{on=true;b.textContent='♪ '+(en?'Music on':'Música ligada')}).catch(()=>{});window.addEventListener('pagehide',()=>a.pause());document.querySelectorAll('[data-lang]').forEach(x=>{let u=new URL(x.href);u.searchParams.set('lang',en?'en':'pt');x.href=u.href});if(en){document.querySelector('#subtitle').textContent='Warmed up? Select a stage and take on the challenge.';b.textContent='♪ Enable music';let links=document.querySelectorAll('[data-lang]');links[0].firstChild.textContent='Stage 01 · Chaos Factory ';links[1].firstChild.textContent='Stage 02 · Assembly Line ';links[2].firstChild.textContent='Character in AR · Idle ';}</script><script src="guilda-navigation.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-3%2050%2050%22%20fill%3D%22%23ffda87%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-3%22%20width%3D%2250%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23112e28%22%2F%3E%3Cpath%20d%3D%22M1%2011%2020%200l19%2011-7%204-12-7-12%207v14l12%207%2012-7v-5l-9%205v-8l16-9v21L20%2044%201%2033Z%22%2F%3E%3Cpath%20d%3D%22M10%2017l10-6%208%205-8%204v13l-10-6Z%22%2F%3E%3C%2Fsvg%3E">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferrugem | A Fábrica do Caos</title>
+<script src="guilda-core.js"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e15;color:#fff;font:16px/1.5 system-ui;--gold:#ffc255}
+main{margin:auto;width:min(1140px,94%);min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:68px 12px 32px}
+figure{margin:0;position:relative;background:#000;overflow:hidden;border:1px solid #35404b;border-radius:22px}
+figure:before{content:"";position:absolute;inset:0 0 auto;height:9px;background:repeating-linear-gradient(-55deg,var(--gold) 0 14px,#161f29 14px 28px)}
+video{display:block;width:100%;height:min(72svh,660px);object-fit:contain}
+button,summary,a{font:inherit;cursor:pointer}
+button{position:absolute;left:18px;bottom:18px;background:#101820ec;color:var(--gold);border:1px solid #836539;border-radius:28px;font-weight:700;font-size:14px;padding:10px 16px}
+small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.17em;color:var(--gold)}
+h1{margin:9px 0 22px;letter-spacing:-.075em;line-height:1;font-size:clamp(52px,7.7vw,100px);font-weight:950}
+section a{display:flex;gap:16px;align-items:center;border:1px solid #465567;border-radius:13px;background:#182533;color:white;font-weight:750;padding:15px 18px;margin:10px 0;text-decoration:none}
+section a:first-of-type{color:#16212c;background:var(--gold);border-color:var(--gold)}
+section a:hover{border-color:white;box-shadow:0 0 0 1px white}
+section a:after{content:"→";margin-left:auto;font-size:22px}
+b{font-size:24px;letter-spacing:-.04em;padding-right:15px;border-right:1px solid #8888;min-width:50px}
+details{padding:14px 0;border-bottom:1px solid #34404c;color:#deebf6;font-size:15px}
+summary{color:var(--gold);font-weight:700}
+#credits{font-size:13px;color:#b3c3d2}
+@media(max-width:730px) and (orientation:portrait){
+ main{display:block;padding:56px 5px 20px;max-width:490px}
+ video{height:34svh}figure{margin-bottom:16px}
+ h1{margin:4px 0 14px}section a{padding:10px 14px}
+ button{left:8px;bottom:8px;font-size:12px;padding:8px}
+}
+@media(max-height:520px){
+ main{padding:50px 0 12px;gap:3%;grid-template-columns:42% 1fr}
+ h1{font-size:38px;margin:4px 0 10px}section a{font-size:14px;padding:6px 10px;margin:5px 0;gap:10px}
+ b{font-size:18px;min-width:36px;padding-right:9px}details{padding:6px 0}figure{align-self:start}
+}
+
+/* Oficina em movimento */
+body{--gold:#b7ec62;color:#fff4df;font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 17% 22%,#382943,transparent 54%),#17151f}
+main{position:relative;isolation:isolate}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff4df1c 1px,transparent 1.3px) 0 0/18px 18px;mask-image:linear-gradient(115deg,#000,transparent 54%)}
+figure{border-color:#594963;box-shadow:0 22px 44px #0e091d66}
+figure:before{background:repeating-linear-gradient(-55deg,#ec8254 0 14px,#282336 14px 28px)}
+#sound,#guildacg-nav-group.guildacg-float a{background:#282336;color:#fff4df;border-color:#655578}
+#sound:hover,#sound[aria-pressed=true],#guildacg-nav-group.guildacg-float a:hover{background:#b7ec62;color:#17151f}
+section{position:relative;container-type:inline-size}
+.gear{position:absolute;width:20%;right:0;top:-2%;z-index:-1;transform:rotate(8deg)}
+small{display:block;max-width:75%;font:700 11px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em}
+h1{display:inline-block;font:700 min(18cqw,98px)/.96 "Space Grotesk",Arial,sans-serif;letter-spacing:-.085em;transform:rotate(-4deg) skew(-7deg);transform-origin:left bottom;color:#fff0d4;text-shadow:0 .042em #e17649,0 .075em #773f4c,0 .112em #130f1b;-webkit-text-stroke:.014em #fff0d4;margin:24px 0 30px -.045em}
+section a{font:700 17px/1.25 "Space Grotesk",Arial,sans-serif;background:#282336;color:#fff4df;border-color:#514461}
+section a:first-of-type{color:#17151f}
+section a:not(:first-of-type) b{color:#ffa16e}
+section a:hover{border-color:#b7ec62;box-shadow:0 0 0 1px #b7ec62}
+details{border-color:#443c53;color:#fff4df}
+#credits{color:#c8c2d4}
+@media(max-width:730px) and (orientation:portrait){h1{font-size:min(18cqw,94px);margin:16px 0 18px}section a{font-size:16px}.gear{width:22%;top:1%}}
+@media(max-height:520px){h1{font-size:min(8vw,48px);margin:10px 0 14px}.gear{width:min(19%,76px);top:0}section a{font-size:14px}}
+
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <video id="dance" autoplay loop muted playsinline preload="metadata" poster="../assets/portfolio/ferrugem.webp" src="../assets/media/ferrugem-dance.mp4" aria-label="Ferrugem dançando"></video>
+  <button id="sound" aria-pressed="false">♫ Ativar música</button>
+ </figure>
+ <section>
+  <svg class=gear aria-hidden=true viewBox="0 0 500 500"><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#ffb979"/><stop offset="1" stop-color="#df633e"/></linearGradient><mask id=teeth><rect width="500" height="500" fill="black"/><circle cx="250" cy="250" r="211" fill="white"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(0 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(22.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(45 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(67.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(90 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(112.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(135 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(157.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(180 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(202.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(225 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(247.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(270 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(292.5 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(315 250 250)"/><rect x="222" y="9" width="56" height="63" rx="9" fill="white" transform="rotate(337.5 250 250)"/></mask></defs><rect width="500" height="500" fill="url(#g)" mask="url(#teeth)"/><circle cx="250" cy="250" r="189" fill="none" stroke="#a74139" stroke-width="3"/><circle cx="250" cy="250" r="158" fill="#ffdbb4"/><g transform="rotate(0 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(45 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(90 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(135 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(180 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(225 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(270 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g><g transform="rotate(315 250 250)"><circle cx="250" cy="76" r="7" fill="#a94934"/><path d="M246 76h8" stroke="#f7b576" stroke-width="2"/></g></svg>
+  <small id="select">Guilda CG · Escolha uma fase</small>
+  <h1>Ferrugem</h1>
+  <a href="ferrugem/index.html"><b>01</b>A Fábrica do Caos</a>
+  <a href="Ferrugem_Fase_02_Linha_de_Montagem.html"><b>02</b>Linha de Montagem</a>
+  <a href="AR_Lab.html?model=ferrugem"><b>AR</b>Ver no meu ambiente</a>
+  <details><summary>Como jogar</summary>
+   <p>Use o joystick à esquerda e os botões à direita. Mantenha Correr ou Rastejar pressionado enquanto se move. Após um impacto, mova para levantar mais rápido.</p>
+   <p>Fase 01 • WASD ou setas. Fase 02 • A/D ou ←/→, W/↑ pula e S/↓ rasteja.</p>
+   <p>Shift corre · Espaço pula · Ctrl rasteja · R reinicia.</p>
+  </details>
+  <p id="credits"></p>
+ </section>
+</main>
+<script src="guilda-navigation.js"></script>
+<script type="module">
+import {en,t,credit,homeLink} from './ferrugem/game.js';
+homeLink();
+document.documentElement.lang=t('pt-BR','en');
+document.getElementById('credits').textContent=credit;
+document.querySelectorAll('section a').forEach((a,i)=>{
+  const url=new URL(a.href);
+  url.searchParams.set('lang',t('pt','en'));
+  a.href=url;
+  if(en)a.lastChild.textContent=['Chaos Factory','Assembly Line','View in my space'][i];
+});
+if(en){
+  document.title='Ferrugem | Chaos Factory';
+  document.querySelector('small').textContent='Guilda CG · Select a stage';
+  document.querySelector('video').ariaLabel='Ferrugem dancing';
+  document.querySelector('summary').textContent='How to play';
+  document.querySelectorAll('details p').forEach((p,i)=>p.textContent=[
+    'Use the left stick and right buttons. Hold Run or Crawl while moving. Move after a hit to get up faster.',
+    'Stage 01 • WASD or arrows. Stage 02 • A/D or ←/→, W/↑ jumps and S/↓ crawls.',
+    'Shift runs · Space jumps · Ctrl crawls · R restarts.'
+  ][i]);
+}
+const music=new Audio('../assets/audio/ferrugem-challenge.mp3'),button=document.getElementById('sound');
+music.loop=true;
+music.volume=.25;
+function label(){
+  button.textContent='♫ '+(music.paused?t('Ativar música','Play music'):t('Silenciar','Mute'));
+  button.setAttribute('aria-pressed', String(!music.paused));
+}
+button.onclick=()=>music.paused?music.play().catch(label):music.pause();
+music.onplay=music.onpause=label;
+label();
+addEventListener('pagehide',()=>music.pause());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause()});
+</script>
+</body>
+</html>

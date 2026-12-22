@@ -1,22 +1,21 @@
-/* Guilda CG — navigation v1.5.1 */
+/* Guilda CG — navigation v1.6 */
 (() => {
   'use strict';
   const en = new URLSearchParams(location.search).get('lang') === 'en';
   const finance = /Meu_Financeiro\.html$/i.test(location.pathname);
   const link = document.createElement('a');
   link.id = 'guildacg-return-link';
-  link.href = new URL('../index.html?lang=' + (en ? 'en' : 'pt') + '&portfolio=1', document.currentScript.src).href;
+  link.href = Guilda.route('catalog');
   link.target = '_self';
   link.textContent = en ? '← Back to Guilda CG' : '← Voltar à Guilda CG';
   link.setAttribute('aria-label', en ? 'Back to Guilda CG project catalog' : 'Voltar ao catálogo de projetos da Guilda CG');
   const help = document.createElement('a');
   help.id = 'guildacg-performance-link';
-  help.href = new URL('../ajuda-desempenho.html?lang=' + (en?'en':'pt'), document.currentScript.src).href;
-  help.target = '_blank';
-  help.rel = 'noopener';
+  help.href = Guilda.route('help');
+  help.target = '_self';
   help.textContent = en ? 'Performance' : 'Desempenho';
   help.setAttribute('aria-label', en ? 'Graphics performance help' : 'Ajuda de desempenho gráfico');
-  const group = document.createElement('div'); group.id='guildacg-nav-group'; group.append(link, help);
+  const group = document.createElement('div'); group.id='guildacg-nav-group'; group.dataset.guildaUi=''; group.append(link, help);
   const style = document.createElement('style');
   style.textContent = `
     #guildacg-return-link, #guildacg-performance-link {
@@ -29,9 +28,10 @@
     }
     #guildacg-nav-group.guildacg-float {
       position: fixed; z-index: 2147483000;
-      left: 50%; transform: translateX(-50%);
+      transform: translateX(-50%);
       top: calc(env(safe-area-inset-top, 0px) + 7px);
-      box-shadow: none;
+      left: calc(50% + (env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / 2);
+      filter: drop-shadow(0 2px 4px #081e2140);
       max-width: calc(100vw - 20px);
     }
     #guildacg-nav-group { display:flex; gap:5px; align-items:center; justify-content:center; pointer-events:none; }
@@ -40,6 +40,8 @@
     #guildacg-return-link:hover, #guildacg-performance-link:hover { background: #315b42; }
     #guildacg-return-link:focus-visible, #guildacg-performance-link:focus-visible { outline: 3px solid #ffdc7b; outline-offset: 2px; }
     #guildacg-return-link[hidden] { display: none !important; }
+    #guildacg-nav-group a:active { background:#476d54; }
+    @media (pointer: coarse) { #guildacg-nav-group a { min-height:36px; } }
     @media (max-width: 600px) {
       #guildacg-nav-group.guildacg-float a { font-size: 11px; padding: 7px 9px; }
     }
@@ -58,7 +60,14 @@
     link.addEventListener(event, e => e.stopPropagation());
     help.addEventListener(event, e => e.stopPropagation());
   }
-  const sync = () => { group.hidden = !!document.pointerLockElement; };
+  document.addEventListener('fullscreenchange', () => {
+    const host = document.fullscreenElement;
+    if (host && !host.matches('canvas,video,iframe') && !host.contains(group)) host.append(group);
+    if (!host) (header || document.body).append(group);
+    sync();
+  });
+  const sync = () => { group.hidden = !!document.pointerLockElement || Guilda.phase!=='idle'; };
   document.addEventListener('pointerlockchange', sync);
+  window.addEventListener('guilda-xr',sync);
   sync();
 })();

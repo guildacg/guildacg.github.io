@@ -1,6 +1,65 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Além do Render | Villa Simple Residence</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-3%2050%2050%22%20fill%3D%22%23ffda87%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-3%22%20width%3D%2250%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23112e28%22%2F%3E%3Cpath%20d%3D%22M1%2011%2020%200l19%2011-7%204-12-7-12%207v14l12%207%2012-7v-5l-9%205v-8l16-9v21L20%2044%201%2033Z%22%2F%3E%3Cpath%20d%3D%22M10%2017l10-6%208%205-8%204v13l-10-6Z%22%2F%3E%3C%2Fsvg%3E">
+<script src="guilda-core.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Além do Render | Villa Simple Residence</title><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eeeae0;color:#253d2a;font:16px Georgia,serif;min-height:100svh}main{max-width:1220px;margin:auto;padding:55px 30px 15px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#48634a}header a{font:700 12px system-ui;letter-spacing:0;text-transform:none;border-radius:30px;padding:9px 12px;border:1px solid #57715a;color:#253d2a;text-decoration:none}.stage{margin-top:22px;display:grid;grid-template-columns:.76fr 1.35fr;gap:28px;align-items:center;min-height:65svh}small{color:#52704a;font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(34px,4.2vw,70px);letter-spacing:-.05em;line-height:1;margin:18px 0}p{font:17px/1.6 system-ui;color:#465a4b;max-width:38ch}.visual{display:grid;place-items:center;background:#ded9cb;border-radius:18px;overflow:hidden;height:65svh;min-height:300px}.visual img{height:100%;width:100%;object-fit:contain;animation:fade .65s ease both}@keyframes fade{from{opacity:.1;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}.foot{display:flex;align-items:center;gap:10px;margin-top:18px}.progress{flex:1;display:flex;gap:4px;height:4px}.progress div{background:#c7cbbc;flex:1;border-radius:5px;overflow:hidden}.progress div.done{background:#52754c}.progress div.active:before{content:'';display:block;background:#52754c;height:4px;width:100%;transform-origin:left;animation:grow var(--dur,6s) linear both}.progress.paused div.active:before{animation-play-state:paused}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}button,a{font:650 14px system-ui;cursor:pointer}button{border:1px solid #809078;background:#f9f5ee;color:#23402c;padding:10px 14px;border-radius:9px}button:disabled{opacity:.4;cursor:default}#visit{background:#315638;color:#fff;padding:14px 22px;border-radius:28px;text-decoration:none;display:inline-block;margin-top:10px}.credit{font:12px system-ui;color:#56715b;margin:12px 0}#count{font:600 12px system-ui;white-space:nowrap}@media(max-width:740px){main{padding:50px 15px 16px}.stage{display:flex;flex-direction:column-reverse;gap:12px;align-items:stretch;margin-top:14px;min-height:0}.visual{height:43svh;min-height:220px}h1{margin:9px 0;font-size:37px}p{font-size:14px;margin:8px 0;max-width:none}.foot{gap:6px;flex-wrap:wrap}.progress{min-width:100px}header a{white-space:nowrap}.credit{margin:10px 0}}
-</style></head><body><main><header><span>Além do Render · Marcelo Lima</span><a id="skip" href="Alem_do_Render_V02_WebXR.html">Pular para a visita →</a></header><div class="stage"><section><small id="kicker"></small><h1 id="title"></h1><p id="body"></p><a id="visit" href="Alem_do_Render_V02_WebXR.html" hidden>Explorar a maquete 3D →</a></section><div class="visual"><img id="photo" alt=""></div></div><div class="foot"><div id="progress" class="progress"></div><span id="count"></span><button id="prev">←</button><button id="pause">Pausar</button><button id="next">→</button></div><p class="credit">Projeto acadêmico de Maquete Eletrônica · Marcelo Lima · Técnico em Computação Gráfica, 2024 · Experiência interativa: Guilda CG</p></main>
+
+:root{--ink:#233f34;--rule:#c5c9b9;--brick:#974524}
+body{background:#f6f4ec;color:var(--ink)}
+main{padding:0 4vw 28px;max-width:1460px}
+#nav #guildacg-nav-group.guildacg-float{position:static;transform:none;justify-content:flex-start;filter:none;max-width:none}
+#nav #guildacg-nav-group a{color:var(--ink);background:none;border:0;padding:9px 6px}
+#nav #guildacg-nav-group a:hover{background:#e6e8dc}
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--rule)}
+.mast button{border:0;background:none;padding:8px;color:var(--ink)}
+.mast button[aria-pressed=true]{border-bottom:2px solid var(--brick);color:var(--brick)}
+#cover{display:grid;grid-template-columns:39% 1fr;align-items:center;gap:4%;padding:5vh 0}
+#cover h1{font:normal clamp(58px,7.8vw,124px)/.92 Georgia;letter-spacing:-.07em;margin:28px 0}
+#cover em{color:var(--brick)}
+#cover p{font-size:16px;max-width:35ch;margin-bottom:28px}
+#cover small{color:var(--brick);font-size:11px}
+#cover a,#cover button{display:flex;justify-content:space-between;align-items:center;width:min(100%,330px);padding:16px 20px;text-decoration:none;border-radius:3px;margin:10px 0}
+#cover a{background:var(--ink);color:white}
+#cover button{background:transparent;border:1px solid #899889}
+#cover a:hover,#cover button:hover{box-shadow:0 0 0 2px #b07a59}
+figure{margin:0;min-width:0}
+figure img{width:100%;height:clamp(395px,63svh,760px);object-fit:cover;display:block;object-position:44% center}
+figcaption,.credit{display:flex;justify-content:space-between;gap:12px;font:12px/1.5 system-ui;max-width:none}
+figcaption{padding-top:10px;color:#576d5d}
+.credit{border-top:1px solid var(--rule);padding-top:18px;flex-wrap:wrap}
+header{margin-top:16px}
+header button{border:none;background:transparent;padding-left:0}
+.stage{min-height:0}.visual{height:56svh;border-radius:3px}
+.visual img{min-height:0;min-width:0}
+@media(max-width:740px){
+ .mast{min-height:58px}
+ #cover{display:flex;flex-direction:column-reverse;align-items:stretch;gap:20px;padding:18px 0}
+ figure img{height:34svh;min-height:180px}
+ #cover h1{font-size:clamp(42px,11vw,68px);margin:12px 0;word-spacing:.06em}
+ #cover h1 br{display:none}
+ #cover p{font-size:15px;margin-bottom:16px}
+ #cover a,#cover button{width:100%;padding:14px;max-width:none}
+ .visual{height:36svh}
+ .foot{gap:4px}.progress{min-width:50px}
+ .mast button{padding:6px}
+ #nav #guildacg-nav-group a{font-size:11px;padding:6px 3px}
+}
+@media(prefers-reduced-motion:reduce){.visual img{animation:none}}
+</style></head><body>
+<main>
+<div class="mast"><div id="nav"></div><div><button lang="pt" id="pt">PT</button><button lang="en" id="en">EN</button></div></div>
+<div id="cover">
+ <section>
+  <small>Villa Simple Residence · 2024</small>
+  <h1>Além do <br><em>Render</em></h1>
+  <p id="synopsis">Um apartamento de 45 m² em São Paulo. Percorra os ambientes em 3D ou descubra como o projeto ganhou forma, da planta aos materiais.</p>
+  <a id="enter" href="Alem_do_Render_V02_WebXR.html">Explorar a maquete 3D <span>→</span></a>
+  <button id="story">Ver processo criativo <span>→</span></button>
+ </section>
+ <figure><img src="../assets/marcelo/cozinha.jpg" alt="Cozinha com mesa redonda e paredes verdes e terracota"><figcaption><span id="caption">Cozinha e sala de jantar</span><span>45 m²</span></figcaption></figure>
+</div>
+<div id="slides" hidden>
+<header><button id="home">← Menu</button><a id="skip" href="Alem_do_Render_V02_WebXR.html">Pular para a visita →</a></header><div class="stage"><section><small id="kicker"></small><h1 id="title"></h1><p id="body"></p><a id="visit" href="Alem_do_Render_V02_WebXR.html" hidden>Explorar a maquete 3D →</a></section><div class="visual"><img id="photo" alt=""></div></div><div class="foot"><div id="progress" class="progress"></div><span id="count"></span><button id="prev">←</button><button id="pause">Pausar</button><button id="next">→</button></div></div><div class="credit"><span id="author">Projeto de interiores · Marcelo Lima do Nascimento</span><span id="course">Técnico em Computação Gráfica · Experiência interativa por Guilda CG</span></div></main>
+<script src="guilda-navigation.js"></script>
 <script>
 const en=new URLSearchParams(location.search).get('lang')==='en';
 const slides=[
@@ -15,9 +74,66 @@ const slides=[
 
 let at=0,playing=true,timer,remain=5500,start=0;const $=id=>document.getElementById(id),dur=5500;
 function launch(){location.href='Alem_do_Render_V02_WebXR.html?lang='+(en?'en':'pt')}
-for(let id of ['skip','visit'])$(id).href='Alem_do_Render_V02_WebXR.html?lang='+(en?'en':'pt');
+for(let id of ['skip','visit','enter'])$(id).href='Alem_do_Render_V02_WebXR.html?lang='+(en?'en':'pt');
 if(en){$('skip').textContent='Skip to visit →';$('visit').textContent='Explore the 3D model →';$('pause').textContent='Pause'}
 function show(n){clearTimeout(timer);at=Math.max(0,Math.min(n,slides.length-1));const s=slides[at];$('kicker').textContent=s[en?4:1];$('title').textContent=s[en?5:2];$('body').textContent=s[en?6:3];$('photo').src='../assets/marcelo/'+s[0]+'.jpg';$('photo').alt=s[en?5:2];$('photo').style.animation='none';void $('photo').offsetWidth;$('photo').style.animation='';$('count').textContent=(at+1)+' / '+slides.length;$('progress').innerHTML=slides.map((_,i)=>'<div class="'+(i<at?'done':i===at?'active':'')+'"></div>').join('');$('progress').style.setProperty('--dur',dur+'ms');$('visit').hidden=at!==slides.length-1;$('prev').disabled=at===0;$('next').textContent=at===slides.length-1?(en?'Enter →':'Entrar →'):'→';remain=dur;run()}
-function run(){clearTimeout(timer);$('progress').classList.toggle('paused',!playing);if(playing&&at<slides.length-1){start=performance.now();timer=setTimeout(()=>show(at+1),remain)}}
-$('next').onclick=()=>at===slides.length-1?launch():show(at+1);$('prev').onclick=()=>show(at-1);$('pause').onclick=()=>{if(playing)remain=Math.max(0,remain-(performance.now()-start));playing=!playing;$('pause').textContent=playing?(en?'Pause':'Pausar'):(en?'Resume':'Reproduzir');run()};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});show(0);
-</script><script src="guilda-navigation.js"></script></body></html>
+function suspendSlides(){
+ if(!timer)return;
+ clearTimeout(timer);timer=null;
+ remain=Math.max(0,remain-(performance.now()-start));
+}
+addEventListener('pagehide',suspendSlides);
+function resumeSlides(){if(!$('slides').hidden&&!timer&&!document.hidden)run()}
+addEventListener('pageshow',resumeSlides);
+document.addEventListener('visibilitychange',()=>document.hidden?suspendSlides():resumeSlides());
+function run(){clearTimeout(timer);timer=null;$('progress').classList.toggle('paused',!playing);if(playing&&at<slides.length-1){start=performance.now();timer=setTimeout(()=>show(at+1),remain)}}
+$('next').onclick=()=>at===slides.length-1?launch():show(at+1);$('prev').onclick=()=>show(at-1);$('pause').onclick=()=>{if(playing)remain=Math.max(0,remain-(performance.now()-start));playing=!playing;$('pause').textContent=playing?(en?'Pause':'Pausar'):(en?'Resume':'Reproduzir');run()};
+document.documentElement.lang=en?'en':'pt-BR';
+$('nav').append($('guildacg-nav-group'));
+$('guildacg-return-link').href='../index.html?lang='+(en?'en':'pt');
+$('guildacg-return-link').removeAttribute('aria-label');
+$('prev').ariaLabel=en?'Previous':'Anterior';
+$('next').ariaLabel=en?'Next':'Próximo';
+if(en){
+ $('synopsis').textContent='A 45 m² apartment in São Paulo. Walk through the rooms in 3D or follow the design process from floor plan to finishes.';
+ $('enter').firstChild.textContent='Explore the 3D model ';
+ $('story').firstChild.textContent='View design process ';
+ $('caption').textContent='Kitchen and dining area';
+ document.querySelector('figure img').alt='Kitchen with a round table and green and terracotta walls';
+ $('author').textContent='Interior design · Marcelo Lima do Nascimento';
+ $('course').textContent='Computer Graphics program · Interactive experience by Guilda CG';
+}
+function openSlides(n){
+ $('cover').hidden=true;
+ $('slides').hidden=false;
+ show(n);
+ $('home').focus();
+}
+$('story').onclick=()=>openSlides(0);
+$('home').onclick=()=>{
+ clearTimeout(timer);
+ $('slides').hidden=true;
+ $('cover').hidden=false;
+ history.replaceState(null,'',location.pathname+location.search);
+ $('story').focus();
+};
+for(const lang of ['pt','en']){
+ $(lang).setAttribute('aria-pressed',String(lang===(en?'en':'pt')));
+ $(lang).onclick=()=>{
+  if(lang===(en?'en':'pt'))return;
+  location.replace('?lang='+lang+($('slides').hidden?'':'#slide-'+at+(playing?'':'-paused')));
+ };
+}
+const mark=location.hash.match(/^#slide-([0-6])(-paused)?$/);
+if(mark){
+ playing=!mark[2];
+ if(!playing)$('pause').textContent=en?'Resume':'Reproduzir';
+ openSlides(Number(mark[1]));
+}
+document.addEventListener('keydown',e=>{
+ if($('slides').hidden||!Guilda.accepts(e))return;
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(e.key==='Escape')$('home').click();
+});
+</script></body></html>

@@ -1,1 +1,193 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I.R.I.S. | Interactive Companion</title><style>*{box-sizing:border-box}body{margin:0;background:#101a1d;color:#f1faf1;font:16px system-ui;min-height:100svh}main{max-width:1150px;margin:auto;padding:58px 24px 35px}small{color:#9bd8ad;font-weight:700;letter-spacing:.16em}h1{margin:8px 0;font-size:clamp(38px,6vw,72px);letter-spacing:-.06em}p{color:#c8dbcd;line-height:1.5;margin:0 0 15px}video{display:block;background:black;width:100%;max-height:63svh;object-fit:contain;border-radius:20px;box-shadow:0 12px 55px #0008}nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}a{color:#11251a;background:#a0ebbd;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:50px}a:last-child{color:#bde9cb;border:1px solid #acdcbc80;background:none}@media(max-width:600px){main{padding:56px 16px 25px}video{max-height:50svh}nav{flex-direction:column}}</style></head><body><main><small>GUILDA CG · I.R.I.S.</small><h1>A última semente</h1><p>Assista ao teaser e conheça a nossa pequena companheira interativa.</p><video controls playsinline preload="metadata" src="../assets/media/iris-teaser.mp4"></video><nav><a href="IRIS_Interactive_Companion.html">Conversar com a I.R.I.S. →</a><a href="AR_Lab.html?model=iris">I.R.I.S. em AR</a></nav></main><script>const en=new URLSearchParams(location.search).get('lang')==='en';document.querySelectorAll('nav a').forEach(a=>{let u=new URL(a.href);u.searchParams.set('lang',en?'en':'pt');a.href=u.href});if(en){document.querySelector('h1').textContent='The last seed';document.querySelector('p').textContent='Watch the teaser and meet our little interactive companion.';document.querySelector('nav a').textContent='Talk to I.R.I.S. →';document.querySelector('nav a:last-child').textContent='I.R.I.S. in AR'}</script><script src="guilda-navigation.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-3%2050%2050%22%20fill%3D%22%23ffda87%22%3E%3Crect%20x%3D%22-5%22%20y%3D%22-3%22%20width%3D%2250%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23112e28%22%2F%3E%3Cpath%20d%3D%22M1%2011%2020%200l19%2011-7%204-12-7-12%207v14l12%207%2012-7v-5l-9%205v-8l16-9v21L20%2044%201%2033Z%22%2F%3E%3Cpath%20d%3D%22M10%2017l10-6%208%205-8%204v13l-10-6Z%22%2F%3E%3C%2Fsvg%3E">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081d19">
+<title>I.R.I.S. · Guilda CG</title>
+<script src="guilda-core.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#c1f4a1;--line:#ccedc342;--cream:#fff3dc}
+body{margin:0;background:#081d19;color:var(--cream);font:16px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+h1:focus{outline:none}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{border:none}
+a:focus-visible,button:focus-visible{outline:3px solid #ffca64;outline-offset:4px}
+#cinema{position:fixed;inset:0;background:#030907;display:grid;place-items:center}
+video{width:100%;height:100%;position:absolute;object-fit:contain}
+#tools{position:absolute;top:max(20px,env(safe-area-inset-top));right:3vw;left:3vw;display:flex;gap:10px;align-items:center}
+#tools small{margin-right:auto;text-shadow:0 2px 6px black}
+#tools button,#begin,dialog button{font-size:14px;border-radius:40px;font-weight:650;padding:12px 20px;background:#10251ed9;border:1px solid var(--line)}
+#tools #skip,#begin{background:var(--mint);color:#10221b}
+#begin{position:relative}
+#failure{position:absolute;bottom:22%;padding:12px;background:#10251e}
+body:has(#cinema:not([hidden])) #guildacg-nav-group{display:none}
+main{position:relative;isolation:isolate;min-height:100svh;display:grid;align-items:center;grid-template-columns:47% 53%;padding:86px max(6vw,calc((100vw - 1370px)/2)) 52px;overflow:hidden;background:radial-gradient(ellipse at 74% 36%,#967135 0,#3f5734 22%,transparent 48%),linear-gradient(110deg,#061814,#123b31)}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#051712 0,transparent 32%),repeating-linear-gradient(115deg,transparent 0 60px,#e3ed9705 80px,transparent 126px)}
+figure{position:relative;margin:0;display:grid;place-items:center;isolation:isolate;min-width:0}
+figure svg{position:absolute;z-index:-1;width:117%;overflow:visible}
+figure img{display:block;height:min(71svh,53vw,750px);max-width:95%;object-fit:contain;filter:drop-shadow(8px 20px 17px #011b14aa)}
+figure:after{content:"";position:absolute;bottom:-4%;height:10%;width:74%;background:radial-gradient(ellipse,#04140f 0,transparent 69%);z-index:-1}
+small,.langs{font:700 12px/1.45 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+h1{font:500 clamp(70px,10.3vw,156px)/1 Georgia,serif;letter-spacing:-.055em;margin:18px 0 3px}
+em{display:block;color:#efc576;font:italic clamp(27px,3.2vw,50px)/1.15 Georgia,serif}
+p{color:#d2e4d8;max-width:42ch;line-height:1.65}
+nav{display:grid;gap:9px;max-width:392px;margin-top:28px}
+nav>*{display:flex;justify-content:space-between;align-items:center;padding:14px 19px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#102f26d9;font-weight:650}
+nav>*:after{content:'→';font-size:18px;color:#e9c575}
+nav>*:hover,#tools button:hover{border-color:var(--mint);filter:brightness(1.1)}
+nav .primary{background:var(--mint);color:#0b3020}
+nav .primary:after{content:'→';color:inherit}
+.langs{display:flex;gap:20px;margin-top:22px}
+.langs a{padding:4px 0;color:#d7e5dc}
+.langs [aria-current=true]{color:var(--mint);border-bottom:2px solid}
+dialog{background:#0f2a23;color:inherit;border:1px solid var(--line);width:min(92vw,620px);padding:24px;border-radius:22px}
+dialog::backdrop{background:#03100ed9}
+dialog img{float:right;width:32%;margin:15px 0 12px 18px}
+dialog h2{font:36px Georgia;margin:12px 0}
+dialog button{background:var(--mint);color:#10221b}
+@media(max-width:760px){
+ main{display:flex;flex-direction:column-reverse;justify-content:center;padding:62px 20px 26px;background:radial-gradient(ellipse at 50% 19%,#99713c,#385736 19%,transparent 39%),#081d19}
+ figure{width:min(85%,365px);margin-bottom:18px}
+ figure img{height:clamp(150px,28svh,290px)}
+ article{text-align:center;width:min(100%,420px)}
+ h1{margin:6px 0 0;font-size:clamp(52px,15vw,78px)}
+ article p{font-size:14px;margin:10px auto}
+ nav{margin:15px auto 0;font-size:14px;gap:7px}
+ nav>*{padding:10px 14px}
+ .langs{justify-content:center;margin-top:13px}
+ #tools{justify-content:center;flex-wrap:wrap}
+ #tools small{width:100%;text-align:center}
+ #tools button{padding:11px 14px;font-size:13px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ main{display:grid;padding:48px 5vw 20px;background:radial-gradient(circle at 75% 40%,#77592d,transparent 42%),#081d19}
+ article{text-align:left}article p{display:none}figure{width:100%}figure img{height:66svh}
+ h1{font-size:54px;margin:0}em{font-size:24px}nav{margin:10px 0 0;gap:4px}nav>*{padding:7px 12px;font-size:14px}
+ .langs{margin-top:6px;justify-content:flex-start}#tools small{width:auto}
+}
+</style>
+</head>
+<body>
+<section id="cinema">
+ <video playsinline muted controls preload="none" poster="../assets/portfolio/iris2.webp" src="../assets/media/iris-teaser.mp4" aria-label="I.R.I.S. · Teaser"></video>
+ <div id="tools"><small>I.R.I.S. &nbsp; / &nbsp; Teaser</small>
+  <button id="sound">Ativar som</button><button id="skip">Pular abertura</button>
+ </div>
+ <button id="begin" hidden>▶ Assistir ao teaser</button>
+ <p id="failure" role="status" hidden></p>
+</section>
+<main hidden>
+ <article>
+  <small>Guilda CG &nbsp; / &nbsp; Tripothon S1</small>
+  <h1 tabindex="-1">I.R.I.S.</h1>
+  <em>A última semente</em>
+  <p>Entre as ruínas de São Paulo, uma pequena robô jardineira encontra uma semente. Será que ela ainda pode brotar?</p>
+  <nav>
+   <a class="primary" id="chat" href="IRIS_Interactive_Companion.html">Conversar com a I.R.I.S.</a>
+   <a id="ar" href="AR_Lab.html?model=iris">Ver em realidade aumentada</a>
+   <button id="replay">Assistir ao teaser</button>
+   <button id="about">Sobre o projeto</button>
+  </nav>
+  <div class="langs"><a href="?lang=pt#menu" lang="pt">PT</a><a href="?lang=en#menu" lang="en">EN</a></div>
+ </article>
+ <figure>
+  <svg viewBox="0 0 600 600" aria-hidden="true" fill="none">
+   <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffd887"/><stop offset="1" stop-color="#bc9224" stop-opacity="0"/></linearGradient>
+    <path id="leaf" d="M0 0 Q-60 -78 -5 -170 Q65 -78 0 0 M0 0 L-5 -170 M-2 -62 L-33 -97 M-3 -92 L22 -123"/>
+   </defs>
+   <circle cx="300" cy="280" r="205" fill="url(#gold)" opacity=".32"/>
+   <g stroke="#ffe4a1" opacity=".52">
+    <circle cx="300" cy="280" r="205"/><circle cx="300" cy="280" r="222" stroke-dasharray="1 7" stroke-width="3"/>
+    <circle cx="300" cy="280" r="244" stroke-dasharray="163 180 330 80"/>
+    <use href="#leaf" transform="translate(492 480) rotate(32)"/><use href="#leaf" transform="translate(492 480) rotate(69) scale(.72)"/>
+    <use href="#leaf" transform="translate(120 480) rotate(-41) scale(.92)"/><use href="#leaf" transform="translate(120 480) rotate(-12) scale(.6)"/>
+   </g>
+   <g fill="#fff2ac"><circle cx="95" cy="181" r="4"/><circle cx="517" cy="231" r="4"/><circle cx="477" cy="111" r="3"/><circle cx="120" cy="386" r="3"/></g>
+  </svg>
+  <img src="../assets/portfolio/iris2.webp" alt="I.R.I.S.">
+ </figure>
+</main>
+<dialog aria-labelledby="title">
+ <img src="../assets/portfolio/iris.webp" alt="">
+ <small>Tripothon S1</small>
+ <h2 id="title">Sobre o projeto</h2>
+ <p id="process">Dos primeiros desenhos de uma robô jardineira ao modelo 3D, as folhas inspiraram os painéis solares da I.R.I.S. Os olhos comunicam oito estados, da curiosidade ao sono.</p>
+ <p id="detail">A experiência interativa combina o ciclo de caminhada criado no Maya com comandos de voz e texto. O visualizador em AR apresenta o modelo em escala de 30 cm.</p>
+ <p id="credit">Criação coletiva · Equipe I.R.I.S.</p>
+ <button id="close">Voltar ao menu</button>
+</dialog>
+<script src="guilda-navigation.js"></script>
+<script>
+const el=s=>document.querySelector(s),lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'pt';
+const tr=(pt,en)=>lang==='en'?en:pt;
+document.documentElement.lang=tr('pt-BR','en');
+const film=el('video'),cinema=el('#cinema'),menu=el('main'),sound=el('#sound'),begin=el('#begin');
+const home=el('#guildacg-return-link');
+home.href='../index.html?lang='+lang;home.textContent='← Guilda CG';home.ariaLabel=tr('Início da Guilda CG','Guilda CG home');
+el('#chat').href+='?lang='+lang;
+el('#ar').href+='&lang='+lang;
+el('.langs [lang='+lang+']').setAttribute('aria-current','true');
+if(lang==='en'){
+ for(const [key,text] of Object.entries({
+ '#skip':'Skip intro','#begin':'▶ Play teaser',em:'The last seed','article p':'In the ruins of São Paulo, a little gardening robot finds a seed. Can it still grow?',
+ '#chat':'Talk to I.R.I.S.','#ar':'View in augmented reality','#replay':'Watch the teaser','#about':'About the project','#title':'About the project',
+ '#process':'From the first sketches of a gardening robot to the 3D model, leaves inspired the solar panels. Her eyes convey eight states, from curiosity to sleepiness.',
+ '#detail':'The interactive experience pairs a walk cycle created in Maya with voice and text commands. The AR viewer presents a 30 cm model.',
+ '#credit':'Created by the I.R.I.S. team','#close':'Back to menu'}))el(key).textContent=text;
+}
+function soundLabel(){
+ sound.textContent=film.muted||!film.volume?tr('Ativar som','Enable sound'):tr('Silenciar','Mute');
+}
+function showMenu(){
+ cinema.hidden=true;film.pause();menu.hidden=false;
+ history.replaceState(null,'','#menu');el('h1').focus({preventScroll:true});
+}
+function play(){
+ film.play().catch(()=>{if(!film.error&&!cinema.hidden)begin.hidden=false});
+}
+function failure(){
+ begin.hidden=sound.hidden=true;el('#failure').hidden=false;
+ el('#failure').textContent=tr('Teaser indisponível. Pule a abertura para continuar.','Teaser unavailable. Skip the intro to continue.');
+}
+film.onvolumechange=soundLabel;soundLabel();
+film.onplaying=()=>begin.hidden=true;
+addEventListener('pagehide',()=>film.pause());
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&!cinema.hidden)film.pause();
+});
+film.onended=showMenu;film.onerror=failure;
+sound.onclick=()=>{
+ if(film.muted||!film.volume){film.muted=false;if(!film.volume)film.volume=1;if(film.paused)play()}
+ else film.muted=true;
+};
+el('#skip').onclick=showMenu;begin.onclick=play;
+el('#replay').onclick=()=>{
+ menu.hidden=true;cinema.hidden=false;film.currentTime=0;play();el('#skip').focus();
+};
+el('#about').onclick=()=>el('dialog').showModal();
+el('#close').onclick=()=>el('dialog').close();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!cinema.hidden)showMenu()});
+if(window.VTTCue){
+ const track=film.addTextTrack('captions',tr('Descrição visual','Visual descriptions'),lang);
+ track.mode='hidden';
+ for(const [start,end,pt,en] of [
+ [5,11,'São Paulo está coberta de poeira.','Dust blankets São Paulo.'],
+ [11,17,'I.R.I.S. vasculha os escombros.','I.R.I.S. searches the rubble.'],
+ [17,23,'Ela examina uma cápsula.','She examines a capsule.'],
+ [23,26,'Os olhos da robô se iluminam.','Her eyes light up.'],
+ [26,34,'I.R.I.S. corre em direção à estufa.','I.R.I.S. runs towards the greenhouse.']
+ ])track.addCue(new VTTCue(start,end,tr(pt,en)));
+}
+if(film.error)failure();
+if(location.hash==='#menu')showMenu();
+else if(!film.error){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)begin.hidden=false;
+ else play();
+}
+</script></body></html>

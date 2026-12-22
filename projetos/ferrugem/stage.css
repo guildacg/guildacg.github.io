@@ -1,0 +1,39 @@
+#guildacg-nav-group.guildacg-float{width:max-content}
+#guildacg-nav-group a:first-child,#fg-sound,.fg-back,.fg-next{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ font:700 13px/1.2 system-ui;text-decoration:none;color:#ffca65;background:#112236;
+ border:1px solid #947344;border-radius:30px;padding:8px 12px;pointer-events:auto;cursor:pointer
+}
+#fg-sound[aria-pressed=true]{background:#f4b54a;color:#112236}
+#overlay{box-sizing:border-box;overflow:auto;padding:calc(60px + env(safe-area-inset-top)) 16px 16px;align-items:safe center}
+#overlay .menu{box-sizing:border-box;width:min(580px,100%);background:#0c1a2bf5;padding:clamp(18px,3vw,34px);border-left:4px solid #ffbf42;text-align:left}
+#overlay h1{font-size:clamp(36px,8vw,72px);letter-spacing:-.055em;line-height:1;margin:12px 0 6px}
+#overlay h2{font-size:clamp(21px,4vw,32px);margin:0;color:#ffca65}
+#overlay p{line-height:1.4}
+#overlay .credits{font:12px/1.45 system-ui;color:#adc2cf;margin:16px 0 0;text-transform:none;letter-spacing:0}
+#overlay .fg-back,#overlay .fg-next,#overlay #start{padding:13px 17px;border-radius:8px;margin:4px 8px 4px 0;font:bold 14px system-ui}
+#overlay .fg-next{background:#5df1cb;border-color:transparent;color:#102539}
+.fg-next[hidden]{display:none}
+#hud{top:calc(51px + env(safe-area-inset-top))!important}
+#notice{pointer-events:none}
+@media(max-width:600px),(max-height:500px){
+ #guildacg-nav-group.guildacg-float{gap:3px;max-width:99vw}
+ #guildacg-nav-group.guildacg-float a,#fg-sound{padding:6px 7px!important;font:700 11px system-ui!important;letter-spacing:0;min-height:34px;white-space:nowrap}
+ #guildacg-nav-group #guildacg-performance-link{display:none}
+ #hud{left:6px;right:6px;font-size:11px}
+ #hud small,#hud #state,#hud #checkpoint,.stat label{font-size:9px;letter-spacing:.3px}
+ #hud #bar{font-size:16px}
+ #hud .panel{padding:4px 6px!important}
+ #notice{top:36%;font-size:11px}
+ #overlay p{font-size:13px;margin:8px 0}
+}
+@media(max-height:450px){
+ #hud small,#hud #checkpoint,#hud #state,.stat label,#msg{display:none}
+ #hud{top:calc(9px + env(safe-area-inset-top))!important}
+ #hud .stat strong{font-size:12px}
+ .progressTrack{margin-top:2px}
+ #overlay .menu{padding:12px 18px}
+ #overlay h1{font-size:30px;margin:5px 0}
+ #overlay #hint{display:none}
+}
+@media(max-width:650px) and (max-height:450px){#hud{top:48px!important}}

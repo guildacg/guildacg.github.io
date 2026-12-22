@@ -1,0 +1,58 @@
+.gc-team{margin-top:54px}
+.gc-team>a{display:grid;grid-template-columns:minmax(240px,37%) 1fr;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.gc-team>a:hover{border-color:var(--accent)}
+.gc-team img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.gc-team>a>div{padding:clamp(20px,3vw,48px)}
+.gc-team strong{display:block;font:700 clamp(26px,3vw,46px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:8px 0}
+.gc-team .link,.gc-channel{display:inline-flex;gap:10px;align-items:center;margin-top:16px}
+.gc-library{margin-right:20px}
+@media(max-width:720px){.gc-team>a{grid-template-columns:1fr}.gc-team img{height:auto}}
+.edu .wrap{max-width:1240px}
+.edu .bar,.edu .tools,.edu .topics,.edu .row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.edu .tools{gap:10px}
+.edu .row{padding:24px 0;border-bottom:1px solid var(--line);font-size:14px}
+.edu .row a:hover,.edu .on,.edu .label,.gc-team .eyebrow{color:var(--accent)}
+.edu .label,.edu .count,.edu figcaption,.edu .meta{font:12px/1.55 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+.edu .intro{padding:clamp(32px,5vw,72px) 0 34px}
+.edu h1{margin:12px 0 18px;max-width:19ch;text-wrap:balance}
+.edu h2{font-size:clamp(28px,3vw,42px);margin:10px 0 22px}
+.edu .library,.edu .story,.edu .feature,.edu .photos{display:grid;gap:clamp(18px,2.2vw,34px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.edu .course{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--surface);position:relative}
+.edu .course:hover,.edu .photos button:hover{border-color:var(--accent)}
+.edu .still{position:relative;aspect-ratio:16/9}
+.edu img:not(.logo img),.edu video{width:100%;display:block}
+.edu .still img{aspect-ratio:16/9;object-fit:cover}
+.edu .still:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080c11aa,transparent 45%)}
+.edu .play,.edu .count{position:absolute;z-index:1;bottom:18px}
+.edu .play{left:20px;display:grid;place-items:center;background:var(--accent);color:#101216;border-radius:50%;width:48px;height:48px}
+.edu .play svg{width:24px}
+.edu .count{right:18px;background:#101216de;border-radius:5px;padding:6px 10px}
+.edu .copy{padding:clamp(18px,2.3vw,32px);display:flex;flex-direction:column;flex:1}
+.edu .copy h2{font-size:clamp(25px,2.4vw,34px);margin:10px 0}
+.edu .copy p{margin-bottom:24px}
+.edu .topics{border-top:1px solid var(--line);margin-top:auto;padding-top:20px;flex-wrap:wrap}
+.edu .meta{color:#c1ccdb}
+.edu .btn{align-items:center;text-align:center}
+.edu .course a:after{content:"";position:absolute;inset:0}
+.edu .feature{grid-template-columns: .85fr 1.15fr;align-items:center;padding:clamp(36px,5vw,82px) 0}
+.edu .feature .btn{margin:24px 0 12px}
+.edu .note{font-size:14px;color:#aab8ca;display:block;max-width:53ch}
+.edu figure img,.edu video{border-radius:12px;aspect-ratio:16/9;object-fit:cover;background:#191d24}
+.edu figcaption{color:#b8c4d4;margin-top:12px}
+.edu .block{padding:clamp(32px,5vw,72px) 0;border-top:1px solid var(--line)}
+.edu .story{align-items:center;gap:5vw}
+.edu .story p+p{margin-top:14px}
+.edu .photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edu .photos button{background:var(--surface);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.edu .photos img{aspect-ratio:16/10;object-fit:cover}
+.edu .photos span{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:8px}
+.edu dialog img{max-height:72dvh;object-fit:contain}
+.edu dialog::backdrop{background:#06080dee}
+.edu dialog button{padding:12px;color:var(--accent)}
+.edu .people{font:600 23px/1.5 "Space Grotesk";margin-bottom:16px}
+.edu footer{margin:55px auto 32px;border-top:1px solid var(--line);padding:28px 0}
+.edu :focus-visible,.gc-team a:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+@media(max-width:950px){.edu .feature,.edu .story{grid-template-columns:1fr}.edu .photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.edu .library,.edu .photos{grid-template-columns:1fr}.edu .row{font-size:13px}.edu .tools{gap:6px}.edu .bar{height:66px}.edu .btn{min-height:46px}.edu dialog{padding:10px}.edu .topics{gap:12px}.edu .logo{font-size:18px}}
+
+.edu .feature .note{font:14px/1.55 Inter,sans-serif;letter-spacing:0;text-transform:none}.edu .photos img{height:auto}
