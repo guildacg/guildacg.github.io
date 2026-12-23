@@ -56,3 +56,19 @@
 @media(max-width:680px){.edu .library,.edu .photos{grid-template-columns:1fr}.edu .row{font-size:13px}.edu .tools{gap:6px}.edu .bar{height:66px}.edu .btn{min-height:46px}.edu dialog{padding:10px}.edu .topics{gap:12px}.edu .logo{font-size:18px}}
 
 .edu .feature .note{font:14px/1.55 Inter,sans-serif;letter-spacing:0;text-transform:none}.edu .photos img{height:auto}
+
+.gc-book{display:grid;grid-template-columns:minmax(240px,37%) minmax(0,1fr);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.gc-cover{display:grid;place-items:center;align-self:stretch;padding:clamp(20px,3vw,40px);background:var(--bg)}
+.gc-cover img{width:min(100%,265px);height:auto;aspect-ratio:auto;object-fit:contain}
+.gc-copy{padding:clamp(20px,3vw,48px)}
+.gc-copy h4{font:700 clamp(26px,3vw,46px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-wrap:balance;margin:8px 0 16px}
+.gc-copy p+p{margin-top:12px}
+.gc-book-actions,.gc-reader-tools{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.gc-book-actions{margin-top:22px}
+.gc-book-actions .link{margin:0}
+.gc-reader[open]{display:flex;flex-direction:column;width:min(1200px,96vw);height:92dvh;padding:12px;gap:12px}
+.gc-reader-tools{gap:8px;justify-content:flex-end}
+.gc-reader-tools a{margin-right:auto}
+.gc-reader-tools [hidden]{display:none}
+.gc-reader iframe{width:100%;flex:1;min-height:0;border:0;background:var(--bg)}
+@media(max-width:720px){.gc-book{grid-template-columns:minmax(0,1fr)}.gc-cover img{width:min(100%,220px)}.gc-reader-tools a{font-size:14px}}
